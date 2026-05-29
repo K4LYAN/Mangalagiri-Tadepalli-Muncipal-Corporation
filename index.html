@@ -1,27 +1,32 @@
 <!DOCTYPE html>
 <html lang="en" class="scroll-smooth">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Mangalagiri Tadepalli Municipal Corporation (MTMC) | Official Citizen Portal</title>
-    
+
     <!-- SEO Meta Tags -->
-    <meta name="description" content="Official portal of Mangalagiri Tadepalli Municipal Corporation (MTMC). Access civic services, digital tax payments, public welfare programs, and track citizen grievance resolutions online.">
-    <meta name="keywords" content="MTMC, Mangalagiri Tadepalli, Municipal Corporation, Andhra Pradesh, Swachh Bharat, Smart City, Civic Services, Citizen Portal">
+    <meta name="description"
+        content="Official portal of Mangalagiri Tadepalli Municipal Corporation (MTMC). Access civic services, digital tax payments, public welfare programs, and track citizen grievance resolutions online.">
+    <meta name="keywords"
+        content="MTMC, Mangalagiri Tadepalli, Municipal Corporation, Andhra Pradesh, Swachh Bharat, Smart City, Civic Services, Citizen Portal">
     <meta name="author" content="MTMC Administration">
     <meta name="robots" content="index, follow">
 
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
-    
+
     <!-- FontAwesome for Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    
+
     <!-- Google Fonts for Brutalist Look -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;700;900&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
-    
+    <link
+        href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;700;900&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap"
+        rel="stylesheet">
+
     <script>
         tailwind.config = {
             darkMode: 'class',
@@ -60,53 +65,63 @@
         /* Custom base transitions & styles */
         html {
             scroll-behavior: smooth;
-            scroll-padding-top: 96px; /* Perfect offset for sticky header */
+            scroll-padding-top: 96px;
+            /* Perfect offset for sticky header */
         }
+
         body {
             background-color: #ffffff;
             color: #000000;
-            transition: background-color 0.4s cubic-bezier(0.4, 0, 0.2, 1), color 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            transition: background-color 0.4s ease, color 0.4s ease;
         }
-        body.dark {
+
+        html.dark body {
             background-color: #0e0e0e;
             color: #ffffff;
         }
+
         ::selection {
             background-color: #000000;
             color: #FAFF00;
         }
-        .dark ::selection {
+
+        html.dark ::selection {
             background-color: #FAFF00;
             color: #000000;
         }
-        
+
         /* Grid Paper Background */
         .grid-bg {
             background-size: 50px 50px;
             background-image: linear-gradient(to right, rgba(0, 0, 0, 0.05) 1px, transparent 1px),
-                              linear-gradient(to bottom, rgba(0, 0, 0, 0.05) 1px, transparent 1px);
+                linear-gradient(to bottom, rgba(0, 0, 0, 0.05) 1px, transparent 1px);
         }
-        .dark .grid-bg {
+
+        html.dark .grid-bg {
             background-image: linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
-                              linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+                linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
         }
 
         /* Brutalist Scrollbar */
         ::-webkit-scrollbar {
             width: 14px;
         }
+
         ::-webkit-scrollbar-track {
             background: #000;
         }
+
         ::-webkit-scrollbar-thumb {
             background: #FAFF00;
             border: 3px solid #000;
         }
-        .dark ::-webkit-scrollbar-thumb {
+
+        html.dark ::-webkit-scrollbar-thumb {
             background: #00FF47;
             border: 3px solid #0e0e0e;
         }
-        .dark ::-webkit-scrollbar-track {
+
+        html.dark ::-webkit-scrollbar-track {
             background: #1c1c1e;
         }
 
@@ -124,37 +139,54 @@
             text-transform: uppercase;
             font-weight: 700;
         }
-        .dark .marquee-container {
+
+        html.dark .marquee-container {
             border-top: 4px solid #fff;
             border-bottom: 4px solid #fff;
             background: #1c1c1e;
             color: #00FF47;
         }
+
         .marquee-content {
             display: inline-block;
             animation: marquee 25s linear infinite;
         }
+
         @keyframes marquee {
-            0% { transform: translateX(0); }
-            100% { transform: translateX(-50%); }
+            0% {
+                transform: translateX(0);
+            }
+
+            100% {
+                transform: translateX(-50%);
+            }
         }
-        
+
         /* Smooth Reveal Animations */
         @keyframes fadeInUp {
             from {
                 opacity: 0;
                 transform: translateY(30px);
             }
+
             to {
                 opacity: 1;
                 transform: translateY(0);
             }
         }
+
         .reveal {
             opacity: 0;
+            transition: opacity 0.1s;
         }
+
         .reveal.active {
             animation: fadeInUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        /* Ensure no content stays hidden if JS fails */
+        .no-js .reveal {
+            opacity: 1;
         }
 
         /* 3D Tilt Cards */
@@ -163,9 +195,11 @@
             will-change: transform, box-shadow;
             transition: transform 0.1s ease-out, box-shadow 0.1s ease-out, background-color 0.3s ease, border-color 0.3s ease;
         }
-        
+
         /* Smooth global hover interactions */
-        a, button, .group {
+        a,
+        button,
+        .group {
             transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
         }
 
@@ -180,7 +214,8 @@
             width: 0%;
             transition: width 0.1s ease;
         }
-        .dark #scroll-progress {
+
+        html.dark #scroll-progress {
             background: #00FF47;
         }
 
@@ -189,62 +224,85 @@
             background-color: #FAFF00;
             background-image: repeating-linear-gradient(45deg, transparent, transparent 10px, rgba(0, 0, 0, 0.8) 10px, rgba(0, 0, 0, 0.8) 20px);
         }
-        .dark .stripes-bg {
+
+        html.dark .stripes-bg {
             background-color: #0e0e0e;
             background-image: repeating-linear-gradient(45deg, transparent, transparent 10px, rgba(255, 255, 255, 0.15) 10px, rgba(255, 255, 255, 0.15) 20px);
         }
     </style>
 </head>
+
 <body class="font-sans antialiased overflow-x-hidden">
 
     <!-- Scroll Progress -->
     <div id="scroll-progress"></div>
 
     <!-- Custom Cursor (Desktop Only) -->
-    <div id="custom-cursor" class="hidden lg:block fixed pointer-events-none z-[9999] w-6 h-6 border-4 border-black dark:border-white bg-brutal-yellow mix-blend-difference -translate-x-1/2 -translate-y-1/2 scale-100 transition-transform duration-100 ease-out"></div>
+    <div id="custom-cursor"
+        class="hidden lg:block fixed pointer-events-none z-[9999] w-6 h-6 border-4 border-black dark:border-white bg-brutal-yellow mix-blend-difference -translate-x-1/2 -translate-y-1/2 scale-100 transition-transform duration-100 ease-out">
+    </div>
 
     <!-- Navigation -->
-    <nav class="bg-white dark:bg-brutal-dark border-b-4 border-black dark:border-white sticky top-0 z-50 transition-colors">
+    <nav
+        class="bg-white dark:bg-brutal-dark border-b-4 border-black dark:border-white sticky top-0 z-50 transition-colors">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex justify-between h-20">
                 <!-- Logo -->
                 <div class="flex items-center">
                     <a href="#" class="flex items-center gap-3 group">
-                        <div class="w-12 h-12 bg-black dark:bg-white text-brutal-yellow dark:text-black flex items-center justify-center shadow-brutal dark:shadow-[4px_4px_0px_#fff] group-hover:translate-x-[4px] group-hover:translate-y-[4px] group-hover:shadow-brutal-hover">
+                        <div
+                            class="w-12 h-12 bg-black dark:bg-white text-brutal-yellow dark:text-black flex items-center justify-center shadow-brutal dark:shadow-[4px_4px_0px_#fff] group-hover:translate-x-[4px] group-hover:translate-y-[4px] group-hover:shadow-brutal-hover">
                             <i class="fa-solid fa-building-columns text-2xl"></i>
                         </div>
                         <div>
-                            <span class="text-2xl font-black text-black dark:text-white leading-none tracking-tighter uppercase block">MTMC</span>
-                            <p class="text-[10px] font-mono text-black dark:text-gray-300 font-bold uppercase tracking-widest leading-none mt-1">Mangalagiri Tadepalli</p>
+                            <span
+                                class="text-2xl font-black text-black dark:text-white leading-none tracking-tighter uppercase block">MTMC</span>
+                            <p
+                                class="text-[10px] font-mono text-black dark:text-gray-300 font-bold uppercase tracking-widest leading-none mt-1">
+                                Mangalagiri Tadepalli</p>
                         </div>
                     </a>
                 </div>
 
                 <!-- Desktop Menu -->
                 <div class="hidden md:flex items-center space-x-4 lg:space-x-6 font-mono font-bold text-sm uppercase">
-                    <a href="#story" class="text-black dark:text-white hover:bg-brutal-yellow dark:hover:bg-zinc-800 px-3 py-1.5 border-2 border-transparent hover:border-black dark:hover:border-white">Our Story</a>
-                    <a href="#programs" class="text-black dark:text-white hover:bg-brutal-blue hover:text-white px-3 py-1.5 border-2 border-transparent hover:border-black dark:hover:border-white">Programs</a>
-                    <a href="#features" class="text-black dark:text-white hover:bg-brutal-pink dark:hover:bg-zinc-800 px-3 py-1.5 border-2 border-transparent hover:border-black dark:hover:border-white">Features</a>
-                    <a href="#iec" class="text-black dark:text-white hover:bg-brutal-yellow dark:hover:bg-zinc-800 px-3 py-1.5 border-2 border-transparent hover:border-black dark:hover:border-white">IEC</a>
-                    <a href="#achievements" class="text-black dark:text-white hover:bg-brutal-green dark:hover:bg-zinc-800 px-3 py-1.5 border-2 border-transparent hover:border-black dark:hover:border-white">Achievements</a>
-                    
+                    <a href="#story"
+                        class="text-black dark:text-white hover:bg-brutal-yellow dark:hover:bg-zinc-800 px-3 py-1.5 border-2 border-transparent hover:border-black dark:hover:border-white">Our
+                        Story</a>
+                    <a href="#programs"
+                        class="text-black dark:text-white hover:bg-brutal-blue hover:text-white px-3 py-1.5 border-2 border-transparent hover:border-black dark:hover:border-white">Programs</a>
+                    <a href="#features"
+                        class="text-black dark:text-white hover:bg-brutal-pink dark:hover:bg-zinc-800 px-3 py-1.5 border-2 border-transparent hover:border-black dark:hover:border-white">Features</a>
+                    <a href="#iec"
+                        class="text-black dark:text-white hover:bg-brutal-yellow dark:hover:bg-zinc-800 px-3 py-1.5 border-2 border-transparent hover:border-black dark:hover:border-white">IEC</a>
+                    <a href="#achievements"
+                        class="text-black dark:text-white hover:bg-brutal-green dark:hover:bg-zinc-800 px-3 py-1.5 border-2 border-transparent hover:border-black dark:hover:border-white">Achievements</a>
+
                     <!-- Theme Toggle -->
-                    <button id="theme-toggle" class="w-10 h-10 border-2 border-black dark:border-white flex items-center justify-center bg-brutal-yellow dark:bg-zinc-800 text-black dark:text-white shadow-[3px_3px_0px_#000] dark:shadow-[3px_3px_0px_#fff] hover:translate-x-0.5 hover:translate-y-0.5 hover:shadow-none active:translate-x-1 active:translate-y-1" aria-label="Toggle Theme">
+                    <button id="theme-toggle"
+                        class="w-10 h-10 border-2 border-black dark:border-white flex items-center justify-center bg-brutal-yellow dark:bg-zinc-800 text-black dark:text-white shadow-[3px_3px_0px_#000] dark:shadow-[3px_3px_0px_#fff] hover:translate-x-0.5 hover:translate-y-0.5 hover:shadow-none active:translate-x-1 active:translate-y-1"
+                        aria-label="Toggle Theme">
                         <i id="theme-toggle-icon" class="fa-solid fa-moon"></i>
                     </button>
 
-                    <a href="#contact" class="bg-black dark:bg-white text-white dark:text-black px-5 py-2 border-2 border-black dark:border-white shadow-brutal dark:shadow-[4px_4px_0px_#fff] hover:shadow-brutal-hover dark:hover:shadow-none hover:translate-x-[4px] hover:translate-y-[4px] hover:bg-brutal-yellow dark:hover:bg-brutal-yellow hover:text-black">CITIZEN PORTAL</a>
+                    <a href="#contact"
+                        class="bg-black dark:bg-white text-white dark:text-black px-5 py-2 border-2 border-black dark:border-white shadow-brutal dark:shadow-[4px_4px_0px_#fff] hover:shadow-brutal-hover dark:hover:shadow-none hover:translate-x-[4px] hover:translate-y-[4px] hover:bg-brutal-yellow dark:hover:bg-brutal-yellow hover:text-black">CITIZEN
+                        PORTAL</a>
                 </div>
 
                 <!-- Mobile Header Interactions -->
                 <div class="flex items-center gap-3 md:hidden">
                     <!-- Theme Toggle for Mobile -->
-                    <button id="theme-toggle-mobile" class="w-10 h-10 border-2 border-black dark:border-white flex items-center justify-center bg-brutal-yellow dark:bg-zinc-800 text-black dark:text-white shadow-[3px_3px_0px_#000] dark:shadow-[3px_3px_0px_#fff]" aria-label="Toggle Theme">
+                    <button id="theme-toggle-mobile"
+                        class="w-10 h-10 border-2 border-black dark:border-white flex items-center justify-center bg-brutal-yellow dark:bg-zinc-800 text-black dark:text-white shadow-[3px_3px_0px_#000] dark:shadow-[3px_3px_0px_#fff]"
+                        aria-label="Toggle Theme">
                         <i id="theme-toggle-icon-mobile" class="fa-solid fa-moon"></i>
                     </button>
-                    
+
                     <!-- Hamburger button -->
-                    <button type="button" id="mobile-menu-btn" class="text-black dark:text-white bg-brutal-yellow dark:bg-zinc-800 border-2 border-black dark:border-white p-2 shadow-brutal dark:shadow-[4px_4px_0px_#fff] active:shadow-none active:translate-x-1 active:translate-y-1" aria-label="Open Menu">
+                    <button type="button" id="mobile-menu-btn"
+                        class="text-black dark:text-white bg-brutal-yellow dark:bg-zinc-800 border-2 border-black dark:border-white p-2 shadow-brutal dark:shadow-[4px_4px_0px_#fff] active:shadow-none active:translate-x-1 active:translate-y-1"
+                        aria-label="Open Menu">
                         <i class="fa-solid fa-bars text-xl"></i>
                     </button>
                 </div>
@@ -253,31 +311,50 @@
     </nav>
 
     <!-- Mobile Drawer Menu Overlay -->
-    <div id="mobile-drawer" class="fixed inset-0 z-[100] transform translate-x-full transition-transform duration-500 ease-in-out">
+    <div id="mobile-drawer"
+        class="fixed inset-0 z-[100] transform translate-x-full transition-transform duration-500 ease-in-out">
         <!-- Backdrop -->
-        <div id="mobile-drawer-backdrop" class="absolute inset-0 bg-black/60 backdrop-blur-md opacity-0 transition-opacity duration-500 pointer-events-none"></div>
+        <div id="mobile-drawer-backdrop"
+            class="absolute inset-0 bg-black/60 backdrop-blur-md opacity-0 transition-opacity duration-500 pointer-events-none">
+        </div>
         <!-- Menu Panel -->
-        <div class="absolute top-0 right-0 w-[85%] max-w-sm h-full bg-white dark:bg-brutal-dark border-l-4 border-black dark:border-white p-6 flex flex-col justify-between shadow-[-8px_0px_0px_0px_rgba(0,0,0,1)] dark:shadow-[-8px_0px_0px_0px_#fff] z-10 transition-colors">
+        <div
+            class="absolute top-0 right-0 w-[85%] max-w-sm h-full bg-white dark:bg-brutal-dark border-l-4 border-black dark:border-white p-6 flex flex-col justify-between shadow-[-8px_0px_0px_0px_rgba(0,0,0,1)] dark:shadow-[-8px_0px_0px_0px_#fff] z-10 transition-colors">
             <div>
                 <!-- Close Button & Header -->
                 <div class="flex justify-between items-center mb-10">
-                    <span class="font-mono font-bold text-xs bg-black text-white dark:bg-white dark:text-black px-2 py-1">[ MENU ]</span>
-                    <button id="mobile-drawer-close" class="w-10 h-10 border-2 border-black dark:border-white flex items-center justify-center bg-brutal-pink text-white hover:bg-black dark:hover:bg-white hover:text-white dark:hover:text-black shadow-[3px_3px_0px_rgba(0,0,0,1)] active:translate-x-[2px] active:translate-y-[2px]" aria-label="Close Menu">
+                    <span
+                        class="font-mono font-bold text-xs bg-black text-white dark:bg-white dark:text-black px-2 py-1">[
+                        MENU ]</span>
+                    <button id="mobile-drawer-close"
+                        class="w-10 h-10 border-2 border-black dark:border-white flex items-center justify-center bg-brutal-pink text-white hover:bg-black dark:hover:bg-white hover:text-white dark:hover:text-black shadow-[3px_3px_0px_rgba(0,0,0,1)] active:translate-x-[2px] active:translate-y-[2px]"
+                        aria-label="Close Menu">
                         <i class="fa-solid fa-xmark text-lg"></i>
                     </button>
                 </div>
                 <!-- Links -->
                 <nav class="flex flex-col gap-5 font-mono font-bold text-xl uppercase">
-                    <a href="#story" class="drawer-link block text-black dark:text-white hover:bg-brutal-yellow dark:hover:bg-zinc-800 px-3 py-2 border-2 border-black hover:shadow-[4px_4px_0px_#000] dark:hover:shadow-[4px_4px_0px_#fff] transition-all">01. Our Story</a>
-                    <a href="#programs" class="drawer-link block text-black dark:text-white hover:bg-brutal-blue hover:text-white px-3 py-2 border-2 border-black hover:shadow-[4px_4px_0px_#000] dark:hover:shadow-[4px_4px_0px_#fff] transition-all">02. Programs</a>
-                    <a href="#features" class="drawer-link block text-black dark:text-white hover:bg-brutal-pink dark:hover:bg-zinc-800 px-3 py-2 border-2 border-black hover:shadow-[4px_4px_0px_#000] dark:hover:shadow-[4px_4px_0px_#fff] transition-all">03. Features</a>
-                    <a href="#iec" class="drawer-link block text-black dark:text-white hover:bg-brutal-yellow dark:hover:bg-zinc-800 px-3 py-2 border-2 border-black hover:shadow-[4px_4px_0px_#000] dark:hover:shadow-[4px_4px_0px_#fff] transition-all">04. IEC Activities</a>
-                    <a href="#achievements" class="drawer-link block text-black dark:text-white hover:bg-brutal-green dark:hover:bg-zinc-800 px-3 py-2 border-2 border-black hover:shadow-[4px_4px_0px_#000] dark:hover:shadow-[4px_4px_0px_#fff] transition-all">05. Achievements</a>
+                    <a href="#story"
+                        class="drawer-link block text-black dark:text-white hover:bg-brutal-yellow dark:hover:bg-zinc-800 px-3 py-2 border-2 border-black hover:shadow-[4px_4px_0px_#000] dark:hover:shadow-[4px_4px_0px_#fff] transition-all">01.
+                        Our Story</a>
+                    <a href="#programs"
+                        class="drawer-link block text-black dark:text-white hover:bg-brutal-blue hover:text-white px-3 py-2 border-2 border-black hover:shadow-[4px_4px_0px_#000] dark:hover:shadow-[4px_4px_0px_#fff] transition-all">02.
+                        Programs</a>
+                    <a href="#features"
+                        class="drawer-link block text-black dark:text-white hover:bg-brutal-pink dark:hover:bg-zinc-800 px-3 py-2 border-2 border-black hover:shadow-[4px_4px_0px_#000] dark:hover:shadow-[4px_4px_0px_#fff] transition-all">03.
+                        Features</a>
+                    <a href="#iec"
+                        class="drawer-link block text-black dark:text-white hover:bg-brutal-yellow dark:hover:bg-zinc-800 px-3 py-2 border-2 border-black hover:shadow-[4px_4px_0px_#000] dark:hover:shadow-[4px_4px_0px_#fff] transition-all">04.
+                        IEC Activities</a>
+                    <a href="#achievements"
+                        class="drawer-link block text-black dark:text-white hover:bg-brutal-green dark:hover:bg-zinc-800 px-3 py-2 border-2 border-black hover:shadow-[4px_4px_0px_#000] dark:hover:shadow-[4px_4px_0px_#fff] transition-all">05.
+                        Achievements</a>
                 </nav>
             </div>
             <!-- Drawer Footer -->
             <div class="mt-auto">
-                <a href="#contact" class="drawer-link block text-center bg-black dark:bg-white text-white dark:text-black py-4 border-2 border-black dark:border-white font-mono font-bold uppercase hover:bg-brutal-yellow dark:hover:bg-brutal-yellow hover:text-black hover:shadow-none shadow-[4px_4px_0px_#000] dark:shadow-[4px_4px_0px_#fff]">
+                <a href="#contact"
+                    class="drawer-link block text-center bg-black dark:bg-white text-white dark:text-black py-4 border-2 border-black dark:border-white font-mono font-bold uppercase hover:bg-brutal-yellow dark:hover:bg-brutal-yellow hover:text-black hover:shadow-none shadow-[4px_4px_0px_#000] dark:shadow-[4px_4px_0px_#fff]">
                     CITIZEN PORTAL ->
                 </a>
             </div>
@@ -285,137 +362,201 @@
     </div>
 
     <!-- Hero Section -->
-    <header class="bg-brutal-yellow dark:bg-zinc-950 border-b-4 border-black dark:border-white relative overflow-hidden transition-colors">
+    <header
+        class="bg-brutal-yellow dark:bg-zinc-950 border-b-4 border-black dark:border-white relative overflow-hidden transition-colors">
         <!-- Giant Decorative Background Text -->
-        <div class="absolute -top-6 sm:-top-10 left-0 w-full overflow-hidden opacity-5 dark:opacity-10 pointer-events-none flex whitespace-nowrap z-0 select-none">
-            <h1 class="text-[6rem] sm:text-[10rem] md:text-[15rem] font-black leading-none uppercase tracking-tighter">MUNICIPAL MUNICIPAL</h1>
+        <div
+            class="absolute -top-6 sm:-top-10 left-0 w-full overflow-hidden opacity-5 dark:opacity-10 pointer-events-none flex whitespace-nowrap z-0 select-none">
+            <h1 class="text-[6rem] sm:text-[10rem] md:text-[15rem] font-black leading-none uppercase tracking-tighter">
+                MUNICIPAL MUNICIPAL</h1>
         </div>
 
-        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24 md:py-32 grid md:grid-cols-12 gap-12 items-center z-10">
+        <div
+            class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24 md:py-32 grid md:grid-cols-12 gap-12 items-center z-10">
             <div class="md:col-span-7 reveal">
-                <div class="inline-block bg-black dark:bg-white text-white dark:text-black font-mono font-bold px-3 py-1.5 border-2 border-black dark:border-white mb-6 shadow-brutal dark:shadow-[4px_4px_0px_#fff] uppercase text-xs sm:text-sm">
+                <div
+                    class="inline-block bg-black dark:bg-white text-white dark:text-black font-mono font-bold px-3 py-1.5 border-2 border-black dark:border-white mb-6 shadow-brutal dark:shadow-[4px_4px_0px_#fff] uppercase text-xs sm:text-sm">
                     Status: Active // Progress: Ongoing
                 </div>
-                <h1 class="text-4xl sm:text-6xl md:text-7xl lg:text-8xl font-black uppercase tracking-tighter leading-[0.9] mb-8 text-black dark:text-white">
+                <h1
+                    class="text-4xl sm:text-6xl md:text-7xl lg:text-8xl font-black uppercase tracking-tighter leading-[0.9] mb-8 text-black dark:text-white">
                     Cleaner.<br>
-                    <span class="bg-brutal-green text-black px-2 border-4 border-black dark:border-white shadow-brutal dark:shadow-[6px_6px_0px_#fff] inline-block mt-3 rotate-[-1deg]">Greener.</span><br>
-                    <span class="text-white bg-black dark:text-black dark:bg-white dark:border-2 dark:border-black px-2 mt-3 inline-block">Citizen</span><br>
+                    <span
+                        class="bg-brutal-green text-black px-2 border-4 border-black dark:border-white shadow-brutal dark:shadow-[6px_6px_0px_#fff] inline-block mt-3 rotate-[-1deg]">Greener.</span><br>
+                    <span
+                        class="text-white bg-black dark:text-black dark:bg-white dark:border-2 dark:border-black px-2 mt-3 inline-block">Citizen</span><br>
                     First.
                 </h1>
-                <p class="text-lg sm:text-xl md:text-2xl font-bold mb-10 max-w-lg border-l-8 border-black dark:border-white pl-4 py-2 bg-white/70 dark:bg-zinc-900/50 backdrop-blur-sm">
-                    Working tirelessly to provide quality civic services and ensure a safe, healthy environment for every resident of Mangalagiri Tadepalli.
+                <p
+                    class="text-lg sm:text-xl md:text-2xl font-bold mb-10 max-w-lg border-l-8 border-black dark:border-white pl-4 py-2 bg-white/70 dark:bg-zinc-900/50 backdrop-blur-sm">
+                    Working tirelessly to provide quality civic services and ensure a safe, healthy environment for
+                    every resident of Mangalagiri Tadepalli.
                 </p>
                 <div class="flex flex-col sm:flex-row gap-5 font-mono font-bold uppercase">
-                    <a href="#programs" class="bg-black dark:bg-white text-white dark:text-black px-6 py-4 border-4 border-black dark:border-white shadow-brutal dark:shadow-[6px_6px_0px_#00FF47] text-center hover:bg-white dark:hover:bg-zinc-800 dark:hover:text-white hover:text-black hover:translate-x-[4px] hover:translate-y-[4px] hover:shadow-brutal-hover">
+                    <a href="#programs"
+                        class="bg-black dark:bg-white text-white dark:text-black px-6 py-4 border-4 border-black dark:border-white shadow-brutal dark:shadow-[6px_6px_0px_#00FF47] text-center hover:bg-white dark:hover:bg-zinc-800 dark:hover:text-white hover:text-black hover:translate-x-[4px] hover:translate-y-[4px] hover:shadow-brutal-hover">
                         Explore Initiatives
                     </a>
-                    <a href="#contact" class="bg-white dark:bg-zinc-900 text-black dark:text-white px-6 py-4 border-4 border-black dark:border-white shadow-brutal dark:shadow-[6px_6px_0px_#FF00E5] text-center hover:bg-brutal-blue hover:text-white hover:translate-x-[4px] hover:translate-y-[4px] hover:shadow-brutal-hover">
+                    <a href="#contact"
+                        class="bg-white dark:bg-zinc-900 text-black dark:text-white px-6 py-4 border-4 border-black dark:border-white shadow-brutal dark:shadow-[6px_6px_0px_#FF00E5] text-center hover:bg-brutal-blue hover:text-white hover:translate-x-[4px] hover:translate-y-[4px] hover:shadow-brutal-hover">
                         Contact Us
                     </a>
                 </div>
             </div>
-            
+
             <!-- Graphic Block visible on SM/MD upwards -->
-            <div class="hidden sm:flex md:col-span-5 justify-center z-10 relative reveal" style="animation-delay: 200ms;">
+            <div class="hidden sm:flex md:col-span-5 justify-center z-10 relative reveal"
+                style="animation-delay: 200ms;">
                 <!-- Brutalist Graphic Element -->
-                <div class="w-64 h-64 sm:w-80 sm:h-80 bg-brutal-blue dark:bg-zinc-900 border-8 border-black dark:border-white shadow-brutal-lg dark:shadow-[12px_12px_0px_#00FF47] flex items-center justify-center relative hover:bg-brutal-pink dark:hover:bg-zinc-800 group transition-all duration-300">
-                    <div class="absolute inset-0 border-4 border-black dark:border-white border-dashed m-4 group-hover:rotate-12 transition-transform duration-700"></div>
-                    <i class="fa-solid fa-leaf text-8xl sm:text-9xl text-white group-hover:text-brutal-yellow transition-transform duration-500 group-hover:scale-110"></i>
+                <div
+                    class="w-64 h-64 sm:w-80 sm:h-80 bg-brutal-blue dark:bg-zinc-900 border-8 border-black dark:border-white shadow-brutal-lg dark:shadow-[12px_12px_0px_#00FF47] flex items-center justify-center relative hover:bg-brutal-pink dark:hover:bg-zinc-800 group transition-all duration-300">
+                    <div
+                        class="absolute inset-0 border-4 border-black dark:border-white border-dashed m-4 group-hover:rotate-12 transition-transform duration-700">
+                    </div>
+                    <i
+                        class="fa-solid fa-leaf text-8xl sm:text-9xl text-white group-hover:text-brutal-yellow transition-transform duration-500 group-hover:scale-110"></i>
                     <!-- Random decorative blocks -->
-                    <div class="absolute -top-6 -right-6 w-14 h-14 bg-brutal-yellow border-4 border-black dark:border-white shadow-brutal dark:shadow-[4px_4px_0px_#fff]"></div>
-                    <div class="absolute -bottom-6 -left-6 w-20 h-10 bg-black dark:bg-white border-4 border-black dark:border-white shadow-brutal dark:shadow-none"></div>
+                    <div
+                        class="absolute -top-6 -right-6 w-14 h-14 bg-brutal-yellow border-4 border-black dark:border-white shadow-brutal dark:shadow-[4px_4px_0px_#fff]">
+                    </div>
+                    <div
+                        class="absolute -bottom-6 -left-6 w-20 h-10 bg-black dark:bg-white border-4 border-black dark:border-white shadow-brutal dark:shadow-none">
+                    </div>
                 </div>
             </div>
         </div>
-        
+
         <!-- Marquee Ticker -->
         <div class="marquee-container mt-12 relative z-10">
             <div class="marquee-content">
-                MANGALAGIRI TADEPALLI MUNICIPAL CORPORATION &nbsp; /// &nbsp; CLEAN CITY DRIVE &nbsp; /// &nbsp; GREEN CITY MISSION &nbsp; /// &nbsp; SMART SERVICES &nbsp; /// &nbsp; WATER FOR ALL &nbsp; /// &nbsp; MANGALAGIRI TADEPALLI MUNICIPAL CORPORATION &nbsp; /// &nbsp; CLEAN CITY DRIVE &nbsp; /// &nbsp; GREEN CITY MISSION &nbsp; /// &nbsp; SMART SERVICES &nbsp; /// &nbsp; WATER FOR ALL &nbsp; /// &nbsp; 
+                MANGALAGIRI TADEPALLI MUNICIPAL CORPORATION &nbsp; /// &nbsp; CLEAN CITY DRIVE &nbsp; /// &nbsp; GREEN
+                CITY MISSION &nbsp; /// &nbsp; SMART SERVICES &nbsp; /// &nbsp; WATER FOR ALL &nbsp; /// &nbsp;
+                MANGALAGIRI TADEPALLI MUNICIPAL CORPORATION &nbsp; /// &nbsp; CLEAN CITY DRIVE &nbsp; /// &nbsp; GREEN
+                CITY MISSION &nbsp; /// &nbsp; SMART SERVICES &nbsp; /// &nbsp; WATER FOR ALL &nbsp; /// &nbsp;
             </div>
         </div>
     </header>
 
     <!-- Our Story & Milestones -->
-    <section id="story" class="py-24 bg-white dark:bg-brutal-dark border-b-4 border-black dark:border-white relative transition-colors">
+    <section id="story"
+        class="py-24 bg-white dark:bg-brutal-dark border-b-4 border-black dark:border-white relative transition-colors">
         <!-- Background Grid Pattern -->
         <div class="absolute inset-0 grid-bg z-0 pointer-events-none"></div>
 
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-16">
-                
+
                 <!-- Our Story -->
                 <div class="lg:col-span-6 reveal">
-                    <div class="inline-block bg-black dark:bg-white text-white dark:text-black font-mono font-bold uppercase px-3 py-1 mb-6 border border-black dark:border-white">
+                    <div
+                        class="inline-block bg-black dark:bg-white text-white dark:text-black font-mono font-bold uppercase px-3 py-1 mb-6 border border-black dark:border-white">
                         01. Our Story
                     </div>
-                    <h2 class="text-3xl sm:text-4xl md:text-5xl font-black uppercase mb-8 border-b-8 border-brutal-blue dark:border-brutal-pink pb-4 inline-block text-black dark:text-white">
+                    <h2
+                        class="text-3xl sm:text-4xl md:text-5xl font-black uppercase mb-8 border-b-8 border-brutal-blue dark:border-brutal-pink pb-4 inline-block text-black dark:text-white">
                         State Municipal Directive
                     </h2>
-                    
-                    <div class="bg-gray-100 dark:bg-zinc-900 border-4 border-black dark:border-white p-6 shadow-brutal dark:shadow-[8px_8px_0px_#FAFF00] mb-8 text-lg sm:text-xl font-bold font-mono text-black dark:text-white">
-                        "Mangalagiri Tadepalli Municipal Corporation works tirelessly to make the city cleaner, greener, and more citizen-friendly."
+
+                    <div
+                        class="bg-gray-100 dark:bg-zinc-900 border-4 border-black dark:border-white p-6 shadow-brutal dark:shadow-[8px_8px_0px_#FAFF00] mb-8 text-lg sm:text-xl font-bold font-mono text-black dark:text-white">
+                        "Mangalagiri Tadepalli Municipal Corporation works tirelessly to make the city cleaner, greener,
+                        and more citizen-friendly."
                     </div>
 
                     <p class="text-lg mb-8 font-medium text-black dark:text-gray-200">
-                        Our core mission is to provide world-class civic services, promote <span class="bg-brutal-green text-black px-1 border-2 border-black">sustainable development</span>, and ensure that every single resident enjoys a safe, hygienic, and healthy environment. We believe in collaborative governance and community-driven progress.
+                        Our core mission is to provide world-class civic services, promote <span
+                            class="bg-brutal-green text-black px-1 border-2 border-black">sustainable
+                            development</span>, and ensure that every single resident enjoys a safe, hygienic, and
+                        healthy environment. We believe in collaborative governance and community-driven progress.
                     </p>
-                    
-                    <div class="bg-brutal-pink dark:bg-zinc-900 text-black dark:text-white border-4 border-black dark:border-white p-6 shadow-brutal dark:shadow-[8px_8px_0px_#00FF47] flex items-start gap-4">
+
+                    <div
+                        class="bg-brutal-pink dark:bg-zinc-900 text-black dark:text-white border-4 border-black dark:border-white p-6 shadow-brutal dark:shadow-[8px_8px_0px_#00FF47] flex items-start gap-4">
                         <i class="fa-solid fa-bullseye text-4xl shrink-0 text-black dark:text-white"></i>
                         <div>
                             <h4 class="font-black text-2xl uppercase">Vision Directive</h4>
-                            <p class="font-mono font-bold mt-2 text-sm sm:text-base text-black/80 dark:text-white/80">To become the benchmark for smart, sustainable, and inclusive urban living in the region.</p>
+                            <p class="font-mono font-bold mt-2 text-sm sm:text-base text-black/80 dark:text-white/80">To
+                                become the benchmark for smart, sustainable, and inclusive urban living in the region.
+                            </p>
                         </div>
                     </div>
                 </div>
 
                 <!-- Key Milestones -->
                 <div class="lg:col-span-6 reveal" style="animation-delay: 200ms;">
-                    <div class="inline-block bg-black dark:bg-white text-white dark:text-black font-mono font-bold uppercase px-3 py-1 mb-8 border border-black dark:border-white">
+                    <div
+                        class="inline-block bg-black dark:bg-white text-white dark:text-black font-mono font-bold uppercase px-3 py-1 mb-8 border border-black dark:border-white">
                         02. Key Milestones
                     </div>
-                    
+
                     <!-- Brutalist Timeline -->
                     <div class="border-l-8 border-black dark:border-white pl-6 sm:pl-8 space-y-8 relative">
-                        
+
                         <!-- Milestone 1 -->
                         <div class="relative">
-                            <div class="absolute -left-[38px] sm:-left-[42px] top-1.5 w-8 h-8 bg-brutal-yellow border-4 border-black dark:border-white"></div>
-                            <div class="tilt-card bg-white dark:bg-zinc-900 border-4 border-black dark:border-white p-5 shadow-brutal dark:shadow-[8px_8px_0px_#fff] hover:bg-black hover:text-white dark:hover:bg-zinc-800 group relative overflow-hidden">
+                            <div
+                                class="absolute -left-[38px] sm:-left-[42px] top-1.5 w-8 h-8 bg-brutal-yellow border-4 border-black dark:border-white">
+                            </div>
+                            <div
+                                class="tilt-card bg-white dark:bg-zinc-900 border-4 border-black dark:border-white p-5 shadow-brutal dark:shadow-[8px_8px_0px_#fff] hover:bg-black hover:text-white dark:hover:bg-zinc-800 group relative overflow-hidden">
                                 <div class="absolute top-2 right-2 text-xs font-mono opacity-25">+</div>
-                                <h3 class="font-black text-xl sm:text-2xl uppercase group-hover:text-brutal-yellow">Establishment</h3>
-                                <p class="font-mono font-bold text-sm mt-2 text-black/75 dark:text-white/75 group-hover:text-white/90">Formation of the unified Mangalagiri Tadepalli Municipal Corporation administration.</p>
+                                <h3 class="font-black text-xl sm:text-2xl uppercase group-hover:text-brutal-yellow">
+                                    Establishment</h3>
+                                <p
+                                    class="font-mono font-bold text-sm mt-2 text-black/75 dark:text-white/75 group-hover:text-white/90">
+                                    Formation of the unified Mangalagiri Tadepalli Municipal Corporation administration.
+                                </p>
                             </div>
                         </div>
 
                         <!-- Milestone 2 -->
                         <div class="relative">
-                            <div class="absolute -left-[38px] sm:-left-[42px] top-1.5 w-8 h-8 bg-brutal-blue border-4 border-black dark:border-white rounded-full"></div>
-                            <div class="tilt-card bg-white dark:bg-zinc-900 border-4 border-black dark:border-white p-5 shadow-brutal dark:shadow-[8px_8px_0px_#FAFF00] hover:bg-black hover:text-white dark:hover:bg-zinc-800 group relative overflow-hidden">
+                            <div
+                                class="absolute -left-[38px] sm:-left-[42px] top-1.5 w-8 h-8 bg-brutal-blue border-4 border-black dark:border-white rounded-full">
+                            </div>
+                            <div
+                                class="tilt-card bg-white dark:bg-zinc-900 border-4 border-black dark:border-white p-5 shadow-brutal dark:shadow-[8px_8px_0px_#FAFF00] hover:bg-black hover:text-white dark:hover:bg-zinc-800 group relative overflow-hidden">
                                 <div class="absolute top-2 right-2 text-xs font-mono opacity-25">+</div>
-                                <h3 class="font-black text-xl sm:text-2xl uppercase group-hover:text-brutal-blue">Waste Management</h3>
-                                <p class="font-mono font-bold text-sm mt-2 text-black/75 dark:text-white/75 group-hover:text-white/90">Introduction of modern, segregated solid waste management practices across wards.</p>
+                                <h3 class="font-black text-xl sm:text-2xl uppercase group-hover:text-brutal-blue">Waste
+                                    Management</h3>
+                                <p
+                                    class="font-mono font-bold text-sm mt-2 text-black/75 dark:text-white/75 group-hover:text-white/90">
+                                    Introduction of modern, segregated solid waste management practices across wards.
+                                </p>
                             </div>
                         </div>
 
                         <!-- Milestone 3 -->
                         <div class="relative">
-                            <div class="absolute -left-[38px] sm:-left-[42px] top-1.5 w-8 h-8 bg-brutal-pink border-4 border-black dark:border-white rotate-45"></div>
-                            <div class="tilt-card bg-white dark:bg-zinc-900 border-4 border-black dark:border-white p-5 shadow-brutal dark:shadow-[8px_8px_0px_#00FF47] hover:bg-black hover:text-white dark:hover:bg-zinc-800 group relative overflow-hidden">
+                            <div
+                                class="absolute -left-[38px] sm:-left-[42px] top-1.5 w-8 h-8 bg-brutal-pink border-4 border-black dark:border-white rotate-45">
+                            </div>
+                            <div
+                                class="tilt-card bg-white dark:bg-zinc-900 border-4 border-black dark:border-white p-5 shadow-brutal dark:shadow-[8px_8px_0px_#00FF47] hover:bg-black hover:text-white dark:hover:bg-zinc-800 group relative overflow-hidden">
                                 <div class="absolute top-2 right-2 text-xs font-mono opacity-25">+</div>
-                                <h3 class="font-black text-xl sm:text-2xl uppercase group-hover:text-brutal-pink">Digital Services</h3>
-                                <p class="font-mono font-bold text-sm mt-2 text-black/75 dark:text-white/75 group-hover:text-white/90">Implementation of online portals for digital tax payments and instant grievance filing.</p>
+                                <h3 class="font-black text-xl sm:text-2xl uppercase group-hover:text-brutal-pink">
+                                    Digital Services</h3>
+                                <p
+                                    class="font-mono font-bold text-sm mt-2 text-black/75 dark:text-white/75 group-hover:text-white/90">
+                                    Implementation of online portals for digital tax payments and instant grievance
+                                    filing.</p>
                             </div>
                         </div>
 
                         <!-- Milestone 4 -->
                         <div class="relative">
-                            <div class="absolute -left-[38px] sm:-left-[42px] top-1.5 w-8 h-8 bg-brutal-green border-4 border-black dark:border-white"></div>
-                            <div class="tilt-card bg-white dark:bg-zinc-900 border-4 border-black dark:border-white p-5 shadow-brutal dark:shadow-[8px_8px_0px_#fff] hover:bg-black hover:text-white dark:hover:bg-zinc-800 group relative overflow-hidden">
+                            <div
+                                class="absolute -left-[38px] sm:-left-[42px] top-1.5 w-8 h-8 bg-brutal-green border-4 border-black dark:border-white">
+                            </div>
+                            <div
+                                class="tilt-card bg-white dark:bg-zinc-900 border-4 border-black dark:border-white p-5 shadow-brutal dark:shadow-[8px_8px_0px_#fff] hover:bg-black hover:text-white dark:hover:bg-zinc-800 group relative overflow-hidden">
                                 <div class="absolute top-2 right-2 text-xs font-mono opacity-25">+</div>
-                                <h3 class="font-black text-xl sm:text-2xl uppercase group-hover:text-brutal-green">Infrastructure</h3>
-                                <p class="font-mono font-bold text-sm mt-2 text-black/75 dark:text-white/75 group-hover:text-white/90">Major upgradation of urban roads, smart drainage networks, and street illumination.</p>
+                                <h3 class="font-black text-xl sm:text-2xl uppercase group-hover:text-brutal-green">
+                                    Infrastructure</h3>
+                                <p
+                                    class="font-mono font-bold text-sm mt-2 text-black/75 dark:text-white/75 group-hover:text-white/90">
+                                    Major upgradation of urban roads, smart drainage networks, and street illumination.
+                                </p>
                             </div>
                         </div>
 
@@ -427,96 +568,139 @@
     </section>
 
     <!-- Ongoing Programs -->
-    <section id="programs" class="py-24 bg-brutal-blue dark:bg-zinc-900 border-b-4 border-black dark:border-white relative transition-colors">
+    <section id="programs"
+        class="py-24 bg-brutal-blue dark:bg-zinc-900 border-b-4 border-black dark:border-white relative transition-colors">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
             <div class="mb-16 reveal">
-                <div class="inline-block bg-white dark:bg-zinc-800 text-black dark:text-white font-mono font-bold uppercase px-3 py-1 mb-4 border-2 border-black dark:border-white shadow-[4px_4px_0px_rgba(0,0,0,1)] dark:shadow-[4px_4px_0px_#fff]">
+                <div
+                    class="inline-block bg-white dark:bg-zinc-800 text-black dark:text-white font-mono font-bold uppercase px-3 py-1 mb-4 border-2 border-black dark:border-white shadow-[4px_4px_0px_rgba(0,0,0,1)] dark:shadow-[4px_4px_0px_#fff]">
                     03. Ongoing Programs
                 </div>
-                <h2 class="text-4xl sm:text-6xl md:text-7xl font-black text-white uppercase tracking-tighter drop-shadow-[4px_4px_0px_rgba(0,0,0,1)]">
+                <h2
+                    class="text-4xl sm:text-6xl md:text-7xl font-black text-white uppercase tracking-tighter drop-shadow-[4px_4px_0px_rgba(0,0,0,1)]">
                     Initiatives in Action
                 </h2>
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-                
+
                 <!-- Card 1 -->
-                <div class="tilt-card bg-white dark:bg-zinc-950 border-4 border-black dark:border-white p-8 shadow-brutal dark:shadow-[8px_8px_0px_#FAFF00] hover:shadow-brutal-lg group flex flex-col justify-between reveal relative overflow-hidden">
+                <div
+                    class="tilt-card bg-white dark:bg-zinc-950 border-4 border-black dark:border-white p-8 shadow-brutal dark:shadow-[8px_8px_0px_#FAFF00] hover:shadow-brutal-lg group flex flex-col justify-between reveal relative overflow-hidden">
                     <div class="absolute top-2 right-2 text-xs font-mono opacity-25">+</div>
                     <div>
-                        <div class="w-16 h-16 bg-brutal-yellow dark:bg-zinc-800 border-4 border-black dark:border-white flex items-center justify-center mb-6 group-hover:rotate-12 transition-transform duration-300">
+                        <div
+                            class="w-16 h-16 bg-brutal-yellow dark:bg-zinc-800 border-4 border-black dark:border-white flex items-center justify-center mb-6 group-hover:rotate-12 transition-transform duration-300">
                             <i class="fa-solid fa-broom text-3xl text-black dark:text-white"></i>
                         </div>
-                        <h4 class="text-2xl font-black uppercase mb-3 bg-black text-white dark:bg-white dark:text-black inline-block px-2 py-1">Clean City Drive</h4>
-                        <p class="font-mono font-bold text-sm sm:text-base leading-snug mt-2 text-black dark:text-gray-300">Regular streets sanitation, meticulous waste segregation, and community hygiene campaigns keeping all wards spotless.</p>
+                        <h4
+                            class="text-2xl font-black uppercase mb-3 bg-black text-white dark:bg-white dark:text-black inline-block px-2 py-1">
+                            Clean City Drive</h4>
+                        <p
+                            class="font-mono font-bold text-sm sm:text-base leading-snug mt-2 text-black dark:text-gray-300">
+                            Regular streets sanitation, meticulous waste segregation, and community hygiene campaigns
+                            keeping all wards spotless.</p>
                     </div>
-                    <div class="mt-6 flex justify-between items-center font-mono text-xs font-bold border-t-2 border-black dark:border-zinc-800 pt-4">
+                    <div
+                        class="mt-6 flex justify-between items-center font-mono text-xs font-bold border-t-2 border-black dark:border-zinc-800 pt-4">
                         <span>PRIORITY: HIGH</span>
                         <span>[ ACTIVE ]</span>
                     </div>
                 </div>
 
                 <!-- Card 2 -->
-                <div class="tilt-card bg-white dark:bg-zinc-950 border-4 border-black dark:border-white p-8 shadow-brutal dark:shadow-[8px_8px_0px_#00FF47] hover:shadow-brutal-lg group flex flex-col justify-between reveal relative overflow-hidden" style="animation-delay: 100ms;">
+                <div class="tilt-card bg-white dark:bg-zinc-950 border-4 border-black dark:border-white p-8 shadow-brutal dark:shadow-[8px_8px_0px_#00FF47] hover:shadow-brutal-lg group flex flex-col justify-between reveal relative overflow-hidden"
+                    style="animation-delay: 100ms;">
                     <div class="absolute top-2 right-2 text-xs font-mono opacity-25">+</div>
                     <div>
-                        <div class="w-16 h-16 bg-brutal-green dark:bg-zinc-800 border-4 border-black dark:border-white flex items-center justify-center mb-6 group-hover:-rotate-12 transition-transform duration-300">
+                        <div
+                            class="w-16 h-16 bg-brutal-green dark:bg-zinc-800 border-4 border-black dark:border-white flex items-center justify-center mb-6 group-hover:-rotate-12 transition-transform duration-300">
                             <i class="fa-solid fa-seedling text-3xl text-black dark:text-white"></i>
                         </div>
-                        <h4 class="text-2xl font-black uppercase mb-3 bg-black text-white dark:bg-white dark:text-black inline-block px-2 py-1">Green City Mission</h4>
-                        <p class="font-mono font-bold text-sm sm:text-base leading-snug mt-2 text-black dark:text-gray-300">Massive urban plantation drives, ecological parks upkeep, and continuous monitoring of green buffer spaces.</p>
+                        <h4
+                            class="text-2xl font-black uppercase mb-3 bg-black text-white dark:bg-white dark:text-black inline-block px-2 py-1">
+                            Green City Mission</h4>
+                        <p
+                            class="font-mono font-bold text-sm sm:text-base leading-snug mt-2 text-black dark:text-gray-300">
+                            Massive urban plantation drives, ecological parks upkeep, and continuous monitoring of green
+                            buffer spaces.</p>
                     </div>
-                    <div class="mt-6 flex justify-between items-center font-mono text-xs font-bold border-t-2 border-black dark:border-zinc-800 pt-4">
+                    <div
+                        class="mt-6 flex justify-between items-center font-mono text-xs font-bold border-t-2 border-black dark:border-zinc-800 pt-4">
                         <span>TARGET: 50K TREES</span>
                         <span>[ ACTIVE ]</span>
                     </div>
                 </div>
 
                 <!-- Card 3 -->
-                <div class="tilt-card bg-white dark:bg-zinc-950 border-4 border-black dark:border-white p-8 shadow-brutal dark:shadow-[8px_8px_0px_#FF00E5] hover:shadow-brutal-lg group flex flex-col justify-between reveal relative overflow-hidden" style="animation-delay: 200ms;">
+                <div class="tilt-card bg-white dark:bg-zinc-950 border-4 border-black dark:border-white p-8 shadow-brutal dark:shadow-[8px_8px_0px_#FF00E5] hover:shadow-brutal-lg group flex flex-col justify-between reveal relative overflow-hidden"
+                    style="animation-delay: 200ms;">
                     <div class="absolute top-2 right-2 text-xs font-mono opacity-25">+</div>
                     <div>
-                        <div class="w-16 h-16 bg-brutal-pink dark:bg-zinc-800 border-4 border-black dark:border-white flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300">
+                        <div
+                            class="w-16 h-16 bg-brutal-pink dark:bg-zinc-800 border-4 border-black dark:border-white flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300">
                             <i class="fa-solid fa-mobile-screen-button text-3xl text-black dark:text-white"></i>
                         </div>
-                        <h4 class="text-2xl font-black uppercase mb-3 bg-black text-white dark:bg-white dark:text-black inline-block px-2 py-1">Smart Services</h4>
-                        <p class="font-mono font-bold text-sm sm:text-base leading-snug mt-2 text-black dark:text-gray-300">Convenient civic apps and streamlined online portals designed for effortless, 24/7 access to municipal administration.</p>
+                        <h4
+                            class="text-2xl font-black uppercase mb-3 bg-black text-white dark:bg-white dark:text-black inline-block px-2 py-1">
+                            Smart Services</h4>
+                        <p
+                            class="font-mono font-bold text-sm sm:text-base leading-snug mt-2 text-black dark:text-gray-300">
+                            Convenient civic apps and streamlined online portals designed for effortless, 24/7 access to
+                            municipal administration.</p>
                     </div>
-                    <div class="mt-6 flex justify-between items-center font-mono text-xs font-bold border-t-2 border-black dark:border-zinc-800 pt-4">
+                    <div
+                        class="mt-6 flex justify-between items-center font-mono text-xs font-bold border-t-2 border-black dark:border-zinc-800 pt-4">
                         <span>100% ONLINE</span>
                         <span>[ DEPLOYED ]</span>
                     </div>
                 </div>
 
                 <!-- Card 4 -->
-                <div class="tilt-card bg-white dark:bg-zinc-950 border-4 border-black dark:border-white p-8 shadow-brutal dark:shadow-[8px_8px_0px_#0047FF] hover:shadow-brutal-lg group flex flex-col justify-between lg:col-span-2 reveal relative overflow-hidden">
+                <div
+                    class="tilt-card bg-white dark:bg-zinc-950 border-4 border-black dark:border-white p-8 shadow-brutal dark:shadow-[8px_8px_0px_#0047FF] hover:shadow-brutal-lg group flex flex-col justify-between lg:col-span-2 reveal relative overflow-hidden">
                     <div class="absolute top-2 right-2 text-xs font-mono opacity-25">+</div>
                     <div class="flex flex-col sm:flex-row gap-6 items-start">
-                        <div class="w-20 h-20 shrink-0 bg-sky-200 dark:bg-zinc-800 border-4 border-black dark:border-white flex items-center justify-center group-hover:rotate-12 transition-transform duration-300">
+                        <div
+                            class="w-20 h-20 shrink-0 bg-sky-200 dark:bg-zinc-800 border-4 border-black dark:border-white flex items-center justify-center group-hover:rotate-12 transition-transform duration-300">
                             <i class="fa-solid fa-hand-holding-droplet text-4xl text-black dark:text-white"></i>
                         </div>
                         <div>
-                            <h4 class="text-2xl sm:text-3xl font-black uppercase mb-3 bg-black text-white dark:bg-white dark:text-black inline-block px-2 py-1">Water for All</h4>
-                            <p class="font-mono font-bold text-sm sm:text-base leading-snug text-black dark:text-gray-300">Upgraded high-capacity water reservoirs and wide supply line piping networks securing uninterrupted safe water supply across all wards.</p>
+                            <h4
+                                class="text-2xl sm:text-3xl font-black uppercase mb-3 bg-black text-white dark:bg-white dark:text-black inline-block px-2 py-1">
+                                Water for All</h4>
+                            <p
+                                class="font-mono font-bold text-sm sm:text-base leading-snug text-black dark:text-gray-300">
+                                Upgraded high-capacity water reservoirs and wide supply line piping networks securing
+                                uninterrupted safe water supply across all wards.</p>
                         </div>
                     </div>
-                    <div class="mt-6 flex justify-between items-center font-mono text-xs font-bold border-t-2 border-black dark:border-zinc-800 pt-4">
+                    <div
+                        class="mt-6 flex justify-between items-center font-mono text-xs font-bold border-t-2 border-black dark:border-zinc-800 pt-4">
                         <span>NETWORK: EXPANDED</span>
                         <span>[ ACTIVE ]</span>
                     </div>
                 </div>
 
                 <!-- Card 5 -->
-                <div class="tilt-card bg-brutal-yellow dark:bg-zinc-950 border-4 border-black dark:border-white p-8 shadow-brutal dark:shadow-[8px_8px_0px_#fff] hover:shadow-brutal-lg group flex flex-col justify-between reveal relative overflow-hidden" style="animation-delay: 100ms;">
+                <div class="tilt-card bg-brutal-yellow dark:bg-zinc-950 border-4 border-black dark:border-white p-8 shadow-brutal dark:shadow-[8px_8px_0px_#fff] hover:shadow-brutal-lg group flex flex-col justify-between reveal relative overflow-hidden"
+                    style="animation-delay: 100ms;">
                     <div class="absolute top-2 right-2 text-xs font-mono opacity-25 text-black dark:text-white">+</div>
                     <div>
-                        <div class="w-16 h-16 bg-black dark:bg-zinc-800 text-white border-4 border-black dark:border-white flex items-center justify-center mb-6 group-hover:-rotate-12 transition-transform duration-300">
+                        <div
+                            class="w-16 h-16 bg-black dark:bg-zinc-800 text-white border-4 border-black dark:border-white flex items-center justify-center mb-6 group-hover:-rotate-12 transition-transform duration-300">
                             <i class="fa-solid fa-truck-medical text-3xl text-white"></i>
                         </div>
-                        <h4 class="text-2xl font-black uppercase mb-3 bg-white text-black dark:bg-zinc-800 dark:text-white border-2 border-black dark:border-white inline-block px-2 py-1">Public Health</h4>
-                        <p class="font-mono font-bold text-sm sm:text-base leading-snug mt-2 text-black dark:text-gray-300">Proactive sanitization fogging, localized medical camps, and widespread hygiene awareness targeting preventive care.</p>
+                        <h4
+                            class="text-2xl font-black uppercase mb-3 bg-white text-black dark:bg-zinc-800 dark:text-white border-2 border-black dark:border-white inline-block px-2 py-1">
+                            Public Health</h4>
+                        <p
+                            class="font-mono font-bold text-sm sm:text-base leading-snug mt-2 text-black dark:text-gray-300">
+                            Proactive sanitization fogging, localized medical camps, and widespread hygiene awareness
+                            targeting preventive care.</p>
                     </div>
-                    <div class="mt-6 flex justify-between items-center font-mono text-xs font-bold border-t-2 border-black dark:border-zinc-800 pt-4 text-black dark:text-white">
+                    <div
+                        class="mt-6 flex justify-between items-center font-mono text-xs font-bold border-t-2 border-black dark:border-zinc-800 pt-4 text-black dark:text-white">
                         <span>COVERAGE: 100% Wards</span>
                         <span>[ ACTIVE ]</span>
                     </div>
@@ -527,64 +711,86 @@
     </section>
 
     <!-- Unique Features -->
-    <section id="features" class="py-24 bg-white dark:bg-brutal-dark border-b-4 border-black dark:border-white transition-colors relative">
+    <section id="features"
+        class="py-24 bg-white dark:bg-brutal-dark border-b-4 border-black dark:border-white transition-colors relative">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex flex-col lg:flex-row gap-16 items-center">
-                
+
                 <div class="w-full lg:w-1/2 reveal">
-                    <div class="inline-block bg-black dark:bg-white text-white dark:text-black font-mono font-bold uppercase px-3 py-1 mb-4 border border-black dark:border-white">
+                    <div
+                        class="inline-block bg-black dark:bg-white text-white dark:text-black font-mono font-bold uppercase px-3 py-1 mb-4 border border-black dark:border-white">
                         04. Why We Stand Out
                     </div>
-                    <h2 class="text-4xl sm:text-5xl font-black uppercase mb-8 border-l-8 border-brutal-pink pl-6 text-black dark:text-white">
+                    <h2
+                        class="text-4xl sm:text-5xl font-black uppercase mb-8 border-l-8 border-brutal-pink pl-6 text-black dark:text-white">
                         Unique Features<br>Of Administration
                     </h2>
-                    
+
                     <div class="space-y-4 font-mono font-bold text-base sm:text-lg">
-                        <div class="flex items-center gap-4 bg-gray-100 dark:bg-zinc-900 border-2 border-black dark:border-white p-4 hover:bg-brutal-yellow hover:translate-x-2 dark:hover:text-black transition-all duration-300">
+                        <div
+                            class="flex items-center gap-4 bg-gray-100 dark:bg-zinc-900 border-2 border-black dark:border-white p-4 hover:bg-brutal-yellow hover:translate-x-2 dark:hover:text-black transition-all duration-300">
                             <i class="fa-solid fa-caret-right text-2xl text-brutal-pink"></i>
                             <p>Citizen-friendly grievance redressal tracking.</p>
                         </div>
-                        <div class="flex items-center gap-4 bg-gray-100 dark:bg-zinc-900 border-2 border-black dark:border-white p-4 hover:bg-brutal-blue hover:text-white hover:translate-x-2 transition-all duration-300">
+                        <div
+                            class="flex items-center gap-4 bg-gray-100 dark:bg-zinc-900 border-2 border-black dark:border-white p-4 hover:bg-brutal-blue hover:text-white hover:translate-x-2 transition-all duration-300">
                             <i class="fa-solid fa-caret-right text-2xl text-brutal-blue"></i>
                             <p>Fast digital tax & building permissions portal.</p>
                         </div>
-                        <div class="flex items-center gap-4 bg-gray-100 dark:bg-zinc-900 border-2 border-black dark:border-white p-4 hover:bg-brutal-green hover:translate-x-2 dark:hover:text-black transition-all duration-300">
+                        <div
+                            class="flex items-center gap-4 bg-gray-100 dark:bg-zinc-900 border-2 border-black dark:border-white p-4 hover:bg-brutal-green hover:translate-x-2 dark:hover:text-black transition-all duration-300">
                             <i class="fa-solid fa-caret-right text-2xl text-brutal-green"></i>
                             <p>Ecologically sustainable solar streetlight grids.</p>
                         </div>
-                        <div class="flex items-center gap-4 bg-gray-100 dark:bg-zinc-900 border-2 border-black dark:border-white p-4 hover:bg-brutal-pink hover:text-white hover:translate-x-2 transition-all duration-300">
+                        <div
+                            class="flex items-center gap-4 bg-gray-100 dark:bg-zinc-900 border-2 border-black dark:border-white p-4 hover:bg-brutal-pink hover:text-white hover:translate-x-2 transition-all duration-300">
                             <i class="fa-solid fa-caret-right text-2xl text-brutal-pink"></i>
                             <p>Smart garbage bin alerts & tracking monitors.</p>
                         </div>
-                        <div class="flex items-center gap-4 bg-gray-100 dark:bg-zinc-900 border-2 border-black dark:border-white p-4 hover:bg-black hover:text-white dark:hover:bg-white dark:hover:text-black hover:translate-x-2 transition-all duration-300">
+                        <div
+                            class="flex items-center gap-4 bg-gray-100 dark:bg-zinc-900 border-2 border-black dark:border-white p-4 hover:bg-black hover:text-white dark:hover:bg-white dark:hover:text-black hover:translate-x-2 transition-all duration-300">
                             <i class="fa-solid fa-caret-right text-2xl text-black dark:text-white"></i>
                             <p>Collaborative community-led ward committees.</p>
                         </div>
                     </div>
                 </div>
-                
+
                 <div class="w-full lg:w-1/2 mt-8 lg:mt-0">
                     <!-- Brutalist Feature Grid -->
                     <div class="grid grid-cols-2 gap-4 sm:gap-6">
-                        <div class="tilt-card bg-brutal-yellow dark:bg-zinc-900 border-4 border-black dark:border-white p-6 sm:p-8 shadow-brutal dark:shadow-[8px_8px_0px_#fff] aspect-square flex flex-col justify-center items-center text-center reveal relative">
-                            <div class="absolute top-2 right-2 text-xs font-mono opacity-25 text-black dark:text-white">+</div>
+                        <div
+                            class="tilt-card bg-brutal-yellow dark:bg-zinc-900 border-4 border-black dark:border-white p-6 sm:p-8 shadow-brutal dark:shadow-[8px_8px_0px_#fff] aspect-square flex flex-col justify-center items-center text-center reveal relative">
+                            <div class="absolute top-2 right-2 text-xs font-mono opacity-25 text-black dark:text-white">
+                                +</div>
                             <i class="fa-solid fa-solar-panel text-4xl sm:text-6xl mb-4 text-black dark:text-white"></i>
-                            <h5 class="font-black uppercase text-xs sm:text-lg bg-white dark:bg-zinc-800 text-black dark:text-white border-2 border-black dark:border-white px-2 py-1">Eco-Friendly</h5>
+                            <h5
+                                class="font-black uppercase text-xs sm:text-lg bg-white dark:bg-zinc-800 text-black dark:text-white border-2 border-black dark:border-white px-2 py-1">
+                                Eco-Friendly</h5>
                         </div>
-                        <div class="tilt-card bg-brutal-blue dark:bg-zinc-900 border-4 border-black dark:border-white p-6 sm:p-8 shadow-brutal dark:shadow-[8px_8px_0px_#00FF47] aspect-square flex flex-col justify-center items-center text-center sm:mt-12 reveal relative" style="animation-delay: 100ms;">
+                        <div class="tilt-card bg-brutal-blue dark:bg-zinc-900 border-4 border-black dark:border-white p-6 sm:p-8 shadow-brutal dark:shadow-[8px_8px_0px_#00FF47] aspect-square flex flex-col justify-center items-center text-center sm:mt-12 reveal relative"
+                            style="animation-delay: 100ms;">
                             <div class="absolute top-2 right-2 text-xs font-mono opacity-25 text-white">+</div>
                             <i class="fa-solid fa-users text-4xl sm:text-6xl mb-4 text-white"></i>
-                            <h5 class="font-black uppercase text-xs sm:text-lg bg-white dark:bg-zinc-800 text-black dark:text-white border-2 border-black dark:border-white px-2 py-1">Community</h5>
+                            <h5
+                                class="font-black uppercase text-xs sm:text-lg bg-white dark:bg-zinc-800 text-black dark:text-white border-2 border-black dark:border-white px-2 py-1">
+                                Community</h5>
                         </div>
-                        <div class="tilt-card bg-brutal-green dark:bg-zinc-900 border-4 border-black dark:border-white p-6 sm:p-8 shadow-brutal dark:shadow-[8px_8px_0px_#FF00E5] aspect-square flex flex-col justify-center items-center text-center sm:-mt-12 reveal relative" style="animation-delay: 200ms;">
-                            <div class="absolute top-2 right-2 text-xs font-mono opacity-25 text-black dark:text-white">+</div>
+                        <div class="tilt-card bg-brutal-green dark:bg-zinc-900 border-4 border-black dark:border-white p-6 sm:p-8 shadow-brutal dark:shadow-[8px_8px_0px_#FF00E5] aspect-square flex flex-col justify-center items-center text-center sm:-mt-12 reveal relative"
+                            style="animation-delay: 200ms;">
+                            <div class="absolute top-2 right-2 text-xs font-mono opacity-25 text-black dark:text-white">
+                                +</div>
                             <i class="fa-solid fa-trash-can text-4xl sm:text-6xl mb-4 text-black dark:text-white"></i>
-                            <h5 class="font-black uppercase text-xs sm:text-lg bg-white dark:bg-zinc-800 text-black dark:text-white border-2 border-black dark:border-white px-2 py-1">Smart Waste</h5>
+                            <h5
+                                class="font-black uppercase text-xs sm:text-lg bg-white dark:bg-zinc-800 text-black dark:text-white border-2 border-black dark:border-white px-2 py-1">
+                                Smart Waste</h5>
                         </div>
-                        <div class="tilt-card bg-brutal-pink dark:bg-zinc-900 border-4 border-black dark:border-white p-6 sm:p-8 shadow-brutal dark:shadow-[8px_8px_0px_#fff] aspect-square flex flex-col justify-center items-center text-center reveal relative" style="animation-delay: 300ms;">
+                        <div class="tilt-card bg-brutal-pink dark:bg-zinc-900 border-4 border-black dark:border-white p-6 sm:p-8 shadow-brutal dark:shadow-[8px_8px_0px_#fff] aspect-square flex flex-col justify-center items-center text-center reveal relative"
+                            style="animation-delay: 300ms;">
                             <div class="absolute top-2 right-2 text-xs font-mono opacity-25 text-white">+</div>
                             <i class="fa-solid fa-laptop-file text-4xl sm:text-6xl mb-4 text-white"></i>
-                            <h5 class="font-black uppercase text-xs sm:text-lg bg-white dark:bg-zinc-800 text-black dark:text-white border-2 border-black dark:border-white px-2 py-1">100% Digital</h5>
+                            <h5
+                                class="font-black uppercase text-xs sm:text-lg bg-white dark:bg-zinc-800 text-black dark:text-white border-2 border-black dark:border-white px-2 py-1">
+                                100% Digital</h5>
                         </div>
                     </div>
                 </div>
@@ -593,180 +799,266 @@
     </section>
 
     <!-- IEC Activities -->
-    <section id="iec" class="py-24 bg-brutal-green dark:bg-zinc-900 border-b-4 border-black dark:border-white relative overflow-hidden transition-colors">
+    <section id="iec"
+        class="py-24 bg-brutal-green dark:bg-zinc-900 border-b-4 border-black dark:border-white relative overflow-hidden transition-colors">
         <!-- Background decorative text -->
-        <div class="absolute -bottom-10 -right-10 w-full overflow-hidden opacity-10 pointer-events-none flex whitespace-nowrap z-0 select-none">
-            <h2 class="text-[6rem] sm:text-[10rem] md:text-[12rem] font-black leading-none text-black dark:text-white uppercase tracking-widest">AWARENESS</h2>
+        <div
+            class="absolute -bottom-10 -right-10 w-full overflow-hidden opacity-10 pointer-events-none flex whitespace-nowrap z-0 select-none">
+            <h2
+                class="text-[6rem] sm:text-[10rem] md:text-[12rem] font-black leading-none text-black dark:text-white uppercase tracking-widest">
+                AWARENESS</h2>
         </div>
 
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
             <div class="mb-16 reveal">
-                <div class="inline-block bg-black dark:bg-white text-brutal-green dark:text-black font-mono font-bold uppercase px-3 py-1 mb-4 border-2 border-black dark:border-white shadow-brutal dark:shadow-[4px_4px_0px_#fff]">
+                <div
+                    class="inline-block bg-black dark:bg-white text-brutal-green dark:text-black font-mono font-bold uppercase px-3 py-1 mb-4 border-2 border-black dark:border-white shadow-brutal dark:shadow-[4px_4px_0px_#fff]">
                     05. Public Awareness
                 </div>
-                <h2 class="text-4xl sm:text-6xl md:text-7xl font-black text-black dark:text-white uppercase tracking-tighter drop-shadow-[4px_4px_0px_rgba(255,255,255,1)] dark:drop-shadow-[4px_4px_0px_rgba(0,0,0,1)]">
+                <h2
+                    class="text-4xl sm:text-6xl md:text-7xl font-black text-black dark:text-white uppercase tracking-tighter drop-shadow-[4px_4px_0px_rgba(255,255,255,1)] dark:drop-shadow-[4px_4px_0px_rgba(0,0,0,1)]">
                     IEC Activities
                 </h2>
-                <p class="font-mono font-bold text-base sm:text-lg md:text-xl mt-6 max-w-2xl bg-white dark:bg-zinc-950 border-4 border-black dark:border-white p-4 shadow-brutal dark:shadow-[8px_8px_0px_#FF00E5] text-black dark:text-gray-200">
-                    Information, Education, and Communication (IEC) initiatives designed to drive positive behavioral change and maximize community integration in city development.
+                <p
+                    class="font-mono font-bold text-base sm:text-lg md:text-xl mt-6 max-w-2xl bg-white dark:bg-zinc-950 border-4 border-black dark:border-white p-4 shadow-brutal dark:shadow-[8px_8px_0px_#FF00E5] text-black dark:text-gray-200">
+                    Information, Education, and Communication (IEC) initiatives designed to drive positive behavioral
+                    change and maximize community integration in city development.
                 </p>
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
                 <!-- IEC Card 1 -->
-                <div class="tilt-card bg-white dark:bg-zinc-950 border-4 border-black dark:border-white p-6 shadow-brutal dark:shadow-[8px_8px_0px_#fff] group reveal relative overflow-hidden">
+                <div
+                    class="tilt-card bg-white dark:bg-zinc-950 border-4 border-black dark:border-white p-6 shadow-brutal dark:shadow-[8px_8px_0px_#fff] group reveal relative overflow-hidden">
                     <div class="absolute top-2 right-2 text-xs font-mono opacity-25">+</div>
-                    <div class="bg-brutal-pink dark:bg-zinc-800 text-black dark:text-white border-4 border-black dark:border-white inline-block px-3 py-1 font-black text-lg mb-4 group-hover:rotate-3 transition-transform duration-300">
+                    <div
+                        class="bg-brutal-pink dark:bg-zinc-800 text-black dark:text-white border-4 border-black dark:border-white inline-block px-3 py-1 font-black text-lg mb-4 group-hover:rotate-3 transition-transform duration-300">
                         CAMPAIGN 01
                     </div>
                     <div class="mb-4 text-5xl">
-                        <i class="fa-solid fa-bullhorn text-black dark:text-white group-hover:scale-110 transition-transform"></i>
+                        <i
+                            class="fa-solid fa-bullhorn text-black dark:text-white group-hover:scale-110 transition-transform"></i>
                     </div>
-                    <h3 class="text-2xl sm:text-3xl font-black uppercase mb-4 leading-none text-black dark:text-white">Source<br>Segregation</h3>
-                    <p class="font-mono font-bold text-sm sm:text-base text-black/80 dark:text-gray-300">Door-to-door educational campaigns teaching households dry and wet organic waste segregation practices to boost recycling efficiency.</p>
+                    <h3 class="text-2xl sm:text-3xl font-black uppercase mb-4 leading-none text-black dark:text-white">
+                        Source<br>Segregation</h3>
+                    <p class="font-mono font-bold text-sm sm:text-base text-black/80 dark:text-gray-300">Door-to-door
+                        educational campaigns teaching households dry and wet organic waste segregation practices to
+                        boost recycling efficiency.</p>
                 </div>
 
                 <!-- IEC Card 2 -->
-                <div class="tilt-card bg-black dark:bg-zinc-950 text-white border-4 border-black dark:border-white p-6 shadow-brutal dark:shadow-[8px_8px_0px_#FAFF00] group reveal relative overflow-hidden" style="animation-delay: 100ms;">
+                <div class="tilt-card bg-black dark:bg-zinc-950 text-white border-4 border-black dark:border-white p-6 shadow-brutal dark:shadow-[8px_8px_0px_#FAFF00] group reveal relative overflow-hidden"
+                    style="animation-delay: 100ms;">
                     <div class="absolute top-2 right-2 text-xs font-mono opacity-25 text-white">+</div>
-                    <div class="bg-brutal-yellow text-black dark:bg-zinc-800 dark:text-white border-4 border-black dark:border-white inline-block px-3 py-1 font-black text-lg mb-4 group-hover:-rotate-3 transition-transform duration-300">
+                    <div
+                        class="bg-brutal-yellow text-black dark:bg-zinc-800 dark:text-white border-4 border-black dark:border-white inline-block px-3 py-1 font-black text-lg mb-4 group-hover:-rotate-3 transition-transform duration-300">
                         CAMPAIGN 02
                     </div>
                     <div class="mb-4 text-5xl">
                         <i class="fa-solid fa-ban text-white group-hover:scale-110 transition-transform"></i>
                     </div>
                     <h3 class="text-2xl sm:text-3xl font-black uppercase mb-4 leading-none">Anti-Plastic<br>Drives</h3>
-                    <p class="font-mono font-bold text-sm sm:text-base text-gray-200">Organizing street dramas (Nukkad Nataks) and school rallies at shopping clusters to curb single-use plastic consumption.</p>
+                    <p class="font-mono font-bold text-sm sm:text-base text-gray-200">Organizing street dramas (Nukkad
+                        Nataks) and school rallies at shopping clusters to curb single-use plastic consumption.</p>
                 </div>
 
                 <!-- IEC Card 3 -->
-                <div class="tilt-card bg-brutal-yellow dark:bg-zinc-950 border-4 border-black dark:border-white p-6 shadow-brutal dark:shadow-[8px_8px_0px_#00FF47] group reveal relative overflow-hidden" style="animation-delay: 200ms;">
+                <div class="tilt-card bg-brutal-yellow dark:bg-zinc-950 border-4 border-black dark:border-white p-6 shadow-brutal dark:shadow-[8px_8px_0px_#00FF47] group reveal relative overflow-hidden"
+                    style="animation-delay: 200ms;">
                     <div class="absolute top-2 right-2 text-xs font-mono opacity-25 text-black dark:text-white">+</div>
-                    <div class="bg-black text-white dark:bg-zinc-800 dark:text-white border-4 border-black dark:border-white inline-block px-3 py-1 font-black text-lg mb-4 group-hover:rotate-3 transition-transform duration-300">
+                    <div
+                        class="bg-black text-white dark:bg-zinc-800 dark:text-white border-4 border-black dark:border-white inline-block px-3 py-1 font-black text-lg mb-4 group-hover:rotate-3 transition-transform duration-300">
                         CAMPAIGN 03
                     </div>
                     <div class="mb-4 text-5xl">
-                        <i class="fa-solid fa-hands-holding-child text-black dark:text-white group-hover:scale-110 transition-transform"></i>
+                        <i
+                            class="fa-solid fa-hands-holding-child text-black dark:text-white group-hover:scale-110 transition-transform"></i>
                     </div>
-                    <h3 class="text-2xl sm:text-3xl font-black uppercase mb-4 leading-none text-black dark:text-white">Swachhata<br>Rallies</h3>
-                    <p class="font-mono font-bold text-sm sm:text-base text-black/80 dark:text-gray-300">Mobilizing youth organizations and NGOs for mass cleanliness drives and local water-table conservation commitments.</p>
+                    <h3 class="text-2xl sm:text-3xl font-black uppercase mb-4 leading-none text-black dark:text-white">
+                        Swachhata<br>Rallies</h3>
+                    <p class="font-mono font-bold text-sm sm:text-base text-black/80 dark:text-gray-300">Mobilizing
+                        youth organizations and NGOs for mass cleanliness drives and local water-table conservation
+                        commitments.</p>
                 </div>
             </div>
         </div>
     </section>
 
     <!-- Notable Achievements -->
-    <section id="achievements" class="py-24 bg-black dark:bg-brutal-dark text-white border-b-4 border-brutal-yellow dark:border-white relative transition-colors">
+    <section id="achievements"
+        class="py-24 bg-black dark:bg-brutal-dark text-white border-b-4 border-brutal-yellow dark:border-white relative transition-colors">
         <!-- Background Grid Pattern -->
         <div class="absolute inset-0 grid-bg z-0 pointer-events-none opacity-20"></div>
-        
+
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-            <div class="mb-16 flex flex-col md:flex-row md:items-end justify-between gap-8 border-b-4 border-white pb-8 reveal">
+            <div
+                class="mb-16 flex flex-col md:flex-row md:items-end justify-between gap-8 border-b-4 border-white pb-8 reveal">
                 <div>
-                    <div class="inline-block bg-brutal-yellow text-black font-mono font-bold uppercase px-3 py-1 mb-4 border border-black">
+                    <div
+                        class="inline-block bg-brutal-yellow text-black font-mono font-bold uppercase px-3 py-1 mb-4 border border-black">
                         06. Wall of Fame
                     </div>
-                    <h2 class="text-4xl sm:text-6xl md:text-7xl font-black uppercase tracking-tighter">Notable<br>Achievements</h2>
+                    <h2 class="text-4xl sm:text-6xl md:text-7xl font-black uppercase tracking-tighter">
+                        Notable<br>Achievements</h2>
                 </div>
                 <i class="fa-solid fa-trophy text-7xl sm:text-8xl text-brutal-yellow hidden md:block"></i>
             </div>
 
             <!-- Live Stats Counter Grid -->
             <div class="grid grid-cols-2 lg:grid-cols-4 gap-6 mb-16 relative z-10 reveal">
-                <div class="bg-white dark:bg-zinc-900 border-4 border-black dark:border-white p-6 shadow-brutal dark:shadow-[8px_8px_0px_#00FF47] hover:scale-105 transition-transform text-black dark:text-white">
-                    <div class="text-xs font-mono uppercase bg-black text-white dark:bg-white dark:text-black px-2 py-1 inline-block mb-3">[ INDEX ]</div>
-                    <h3 class="text-4xl sm:text-5xl font-black font-mono stat-counter text-black dark:text-white" data-target="100" data-suffix="%">0%</h3>
-                    <p class="font-mono font-bold text-xs sm:text-sm uppercase text-gray-700 dark:text-gray-300 mt-2">Digital Tax Integration</p>
+                <div
+                    class="bg-white dark:bg-zinc-900 border-4 border-black dark:border-white p-6 shadow-brutal dark:shadow-[8px_8px_0px_#00FF47] hover:scale-105 transition-transform text-black dark:text-white">
+                    <div
+                        class="text-xs font-mono uppercase bg-black text-white dark:bg-white dark:text-black px-2 py-1 inline-block mb-3">
+                        [ INDEX ]</div>
+                    <h3 class="text-4xl sm:text-5xl font-black font-mono stat-counter text-black dark:text-white"
+                        data-target="100" data-suffix="%">0%</h3>
+                    <p class="font-mono font-bold text-xs sm:text-sm uppercase text-gray-700 dark:text-gray-300 mt-2">
+                        Digital Tax Integration</p>
                 </div>
-                
-                <div class="bg-white dark:bg-zinc-900 border-4 border-black dark:border-white p-6 shadow-brutal dark:shadow-[8px_8px_0px_#FF00E5] hover:scale-105 transition-transform text-black dark:text-white" style="animation-delay: 100ms;">
-                    <div class="text-xs font-mono uppercase bg-black text-white dark:bg-white dark:text-black px-2 py-1 inline-block mb-3">[ METRIC ]</div>
-                    <h3 class="text-4xl sm:text-5xl font-black font-mono stat-counter text-black dark:text-white" data-target="150" data-suffix="+">0+</h3>
-                    <p class="font-mono font-bold text-xs sm:text-sm uppercase text-gray-700 dark:text-gray-300 mt-2">Swachhata Rallies</p>
+
+                <div class="bg-white dark:bg-zinc-900 border-4 border-black dark:border-white p-6 shadow-brutal dark:shadow-[8px_8px_0px_#FF00E5] hover:scale-105 transition-transform text-black dark:text-white"
+                    style="animation-delay: 100ms;">
+                    <div
+                        class="text-xs font-mono uppercase bg-black text-white dark:bg-white dark:text-black px-2 py-1 inline-block mb-3">
+                        [ METRIC ]</div>
+                    <h3 class="text-4xl sm:text-5xl font-black font-mono stat-counter text-black dark:text-white"
+                        data-target="150" data-suffix="+">0+</h3>
+                    <p class="font-mono font-bold text-xs sm:text-sm uppercase text-gray-700 dark:text-gray-300 mt-2">
+                        Swachhata Rallies</p>
                 </div>
-                
-                <div class="bg-white dark:bg-zinc-900 border-4 border-black dark:border-white p-6 shadow-brutal dark:shadow-[8px_8px_0px_#FAFF00] hover:scale-105 transition-transform text-black dark:text-white" style="animation-delay: 200ms;">
-                    <div class="text-xs font-mono uppercase bg-black text-white dark:bg-white dark:text-black px-2 py-1 inline-block mb-3">[ TOTAL ]</div>
-                    <h3 class="text-4xl sm:text-5xl font-black font-mono stat-counter text-black dark:text-white" data-target="58" data-suffix="+">0+</h3>
-                    <p class="font-mono font-bold text-xs sm:text-sm uppercase text-gray-700 dark:text-gray-300 mt-2">Urban Parks Maintained</p>
+
+                <div class="bg-white dark:bg-zinc-900 border-4 border-black dark:border-white p-6 shadow-brutal dark:shadow-[8px_8px_0px_#FAFF00] hover:scale-105 transition-transform text-black dark:text-white"
+                    style="animation-delay: 200ms;">
+                    <div
+                        class="text-xs font-mono uppercase bg-black text-white dark:bg-white dark:text-black px-2 py-1 inline-block mb-3">
+                        [ TOTAL ]</div>
+                    <h3 class="text-4xl sm:text-5xl font-black font-mono stat-counter text-black dark:text-white"
+                        data-target="58" data-suffix="+">0+</h3>
+                    <p class="font-mono font-bold text-xs sm:text-sm uppercase text-gray-700 dark:text-gray-300 mt-2">
+                        Urban Parks Maintained</p>
                 </div>
-                
-                <div class="bg-white dark:bg-zinc-900 border-4 border-black dark:border-white p-6 shadow-brutal dark:shadow-[8px_8px_0px_#0047FF] hover:scale-105 transition-transform text-black dark:text-white" style="animation-delay: 300ms;">
-                    <div class="text-xs font-mono uppercase bg-black text-white dark:bg-white dark:text-black px-2 py-1 inline-block mb-3">[ SOLVED ]</div>
-                    <h3 class="text-4xl sm:text-5xl font-black font-mono stat-counter text-black dark:text-white" data-target="98" data-suffix="%">0%</h3>
-                    <p class="font-mono font-bold text-xs sm:text-sm uppercase text-gray-700 dark:text-gray-300 mt-2">Grievance Resolutions</p>
+
+                <div class="bg-white dark:bg-zinc-900 border-4 border-black dark:border-white p-6 shadow-brutal dark:shadow-[8px_8px_0px_#0047FF] hover:scale-105 transition-transform text-black dark:text-white"
+                    style="animation-delay: 300ms;">
+                    <div
+                        class="text-xs font-mono uppercase bg-black text-white dark:bg-white dark:text-black px-2 py-1 inline-block mb-3">
+                        [ SOLVED ]</div>
+                    <h3 class="text-4xl sm:text-5xl font-black font-mono stat-counter text-black dark:text-white"
+                        data-target="98" data-suffix="%">0%</h3>
+                    <p class="font-mono font-bold text-xs sm:text-sm uppercase text-gray-700 dark:text-gray-300 mt-2">
+                        Grievance Resolutions</p>
                 </div>
             </div>
 
             <!-- Achievements Cards -->
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
                 <!-- Achievement 1 -->
-                <div class="bg-black border-4 border-white p-8 shadow-brutal-white hover:bg-white hover:text-black hover:border-black group reveal relative overflow-hidden">
+                <div
+                    class="bg-black border-4 border-white p-8 shadow-brutal-white hover:bg-white hover:text-black hover:border-black group reveal relative overflow-hidden">
                     <div class="absolute top-2 right-2 text-xs font-mono opacity-25">+</div>
-                    <h4 class="text-xl sm:text-2xl font-black uppercase mb-4 border-b-2 border-white group-hover:border-black pb-2">Awards & Recognition</h4>
-                    <p class="font-mono font-bold text-sm sm:text-base text-gray-300 group-hover:text-black/85">Received state-level clean city awards for exemplary solid waste systems and green infrastructure metrics.</p>
+                    <h4
+                        class="text-xl sm:text-2xl font-black uppercase mb-4 border-b-2 border-white group-hover:border-black pb-2">
+                        Awards & Recognition</h4>
+                    <p class="font-mono font-bold text-sm sm:text-base text-gray-300 group-hover:text-black/85">Received
+                        state-level clean city awards for exemplary solid waste systems and green infrastructure
+                        metrics.</p>
                 </div>
-                
+
                 <!-- Achievement 2 -->
-                <div class="bg-black border-4 border-white p-8 shadow-brutal-white hover:bg-brutal-blue hover:border-black group reveal relative overflow-hidden" style="animation-delay: 100ms;">
+                <div class="bg-black border-4 border-white p-8 shadow-brutal-white hover:bg-brutal-blue hover:border-black group reveal relative overflow-hidden"
+                    style="animation-delay: 100ms;">
                     <div class="absolute top-2 right-2 text-xs font-mono opacity-25">+</div>
-                    <h4 class="text-xl sm:text-2xl font-black uppercase mb-4 border-b-2 border-white group-hover:border-black pb-2">100% Digital Tax</h4>
-                    <p class="font-mono font-bold text-sm sm:text-base text-gray-300 group-hover:text-white">Transitioned to fully paperless digital municipal billing networks, setting transparency standards.</p>
+                    <h4
+                        class="text-xl sm:text-2xl font-black uppercase mb-4 border-b-2 border-white group-hover:border-black pb-2">
+                        100% Digital Tax</h4>
+                    <p class="font-mono font-bold text-sm sm:text-base text-gray-300 group-hover:text-white">
+                        Transitioned to fully paperless digital municipal billing networks, setting transparency
+                        standards.</p>
                 </div>
-                
+
                 <!-- Achievement 3 -->
-                <div class="bg-black border-4 border-white p-8 shadow-brutal-white hover:bg-brutal-green hover:border-black hover:text-black group reveal relative overflow-hidden" style="animation-delay: 200ms;">
+                <div class="bg-black border-4 border-white p-8 shadow-brutal-white hover:bg-brutal-green hover:border-black hover:text-black group reveal relative overflow-hidden"
+                    style="animation-delay: 200ms;">
                     <div class="absolute top-2 right-2 text-xs font-mono opacity-25">+</div>
-                    <h4 class="text-xl sm:text-2xl font-black uppercase mb-4 border-b-2 border-white group-hover:border-black pb-2">Water Infrastructure</h4>
-                    <p class="font-mono font-bold text-sm sm:text-base text-gray-300 group-hover:text-black/85">Completed several modern reservoirs and high-capacity pipelines supplying all key municipal boundaries.</p>
+                    <h4
+                        class="text-xl sm:text-2xl font-black uppercase mb-4 border-b-2 border-white group-hover:border-black pb-2">
+                        Water Infrastructure</h4>
+                    <p class="font-mono font-bold text-sm sm:text-base text-gray-300 group-hover:text-black/85">
+                        Completed several modern reservoirs and high-capacity pipelines supplying all key municipal
+                        boundaries.</p>
                 </div>
-                
+
                 <!-- Achievement 4 -->
-                <div class="bg-brutal-pink text-black border-4 border-black p-8 shadow-brutal-white hover:bg-white hover:border-black group reveal relative overflow-hidden">
+                <div
+                    class="bg-brutal-pink text-black border-4 border-black p-8 shadow-brutal-white hover:bg-white hover:border-black group reveal relative overflow-hidden">
                     <div class="absolute top-2 right-2 text-xs font-mono opacity-25">+</div>
-                    <h4 class="text-xl sm:text-2xl font-black uppercase mb-4 border-b-2 border-black group-hover:border-black pb-2">Green Area Cover</h4>
-                    <p class="font-mono font-bold text-sm sm:text-base text-black/85 group-hover:text-black/85">Significant, verifiable growth in green buffer sectors through our coordinated annual plantation programs.</p>
+                    <h4
+                        class="text-xl sm:text-2xl font-black uppercase mb-4 border-b-2 border-black group-hover:border-black pb-2">
+                        Green Area Cover</h4>
+                    <p class="font-mono font-bold text-sm sm:text-base text-black/85 group-hover:text-black/85">
+                        Significant, verifiable growth in green buffer sectors through our coordinated annual plantation
+                        programs.</p>
                 </div>
-                
+
                 <!-- Achievement 5 -->
-                <div class="bg-brutal-yellow text-black border-4 border-black p-8 shadow-brutal-white hover:bg-white hover:border-black group lg:col-span-2 md:col-span-2 reveal relative overflow-hidden" style="animation-delay: 100ms;">
+                <div class="bg-brutal-yellow text-black border-4 border-black p-8 shadow-brutal-white hover:bg-white hover:border-black group lg:col-span-2 md:col-span-2 reveal relative overflow-hidden"
+                    style="animation-delay: 100ms;">
                     <div class="absolute top-2 right-2 text-xs font-mono opacity-25">+</div>
                     <div class="flex items-center gap-4 mb-4 border-b-2 border-black pb-2">
                         <div class="flex text-black text-sm">
-                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i
+                                class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i
+                                class="fa-solid fa-star"></i>
                         </div>
                         <h4 class="text-xl sm:text-2xl font-black uppercase">Citizen Satisfaction</h4>
                     </div>
-                    <p class="font-mono font-bold text-base sm:text-lg text-black/80">Outstanding approval response index on rapid grievance closures, interactive portal ease, and robust municipal health standards.</p>
+                    <p class="font-mono font-bold text-base sm:text-lg text-black/80">Outstanding approval response
+                        index on rapid grievance closures, interactive portal ease, and robust municipal health
+                        standards.</p>
                 </div>
             </div>
         </div>
     </section>
 
     <!-- Footer -->
-    <footer id="contact" class="bg-white dark:bg-zinc-950 border-b-8 border-black dark:border-white pt-16 pb-8 relative z-10 transition-colors">
+    <footer id="contact"
+        class="bg-white dark:bg-zinc-950 border-b-8 border-black dark:border-white pt-16 pb-8 relative z-10 transition-colors">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-12 mb-16 border-b-4 border-black dark:border-white pb-16">
+            <div
+                class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-12 mb-16 border-b-4 border-black dark:border-white pb-16">
                 <!-- Branding info -->
                 <div class="lg:col-span-5">
-                    <h2 class="text-5xl sm:text-6xl font-black uppercase leading-none tracking-tighter mb-4 text-black dark:text-white">MTMC</h2>
-                    <p class="font-mono font-bold text-sm sm:text-base bg-black text-white dark:bg-white dark:text-black inline-block px-3 py-1 uppercase mb-6 border border-black">
+                    <h2
+                        class="text-5xl sm:text-6xl font-black uppercase leading-none tracking-tighter mb-4 text-black dark:text-white">
+                        MTMC</h2>
+                    <p
+                        class="font-mono font-bold text-sm sm:text-base bg-black text-white dark:bg-white dark:text-black inline-block px-3 py-1 uppercase mb-6 border border-black">
                         Mangalagiri Tadepalli Municipal Corporation
                     </p>
                     <p class="text-lg font-bold max-w-md mb-8 text-black dark:text-gray-200">
-                        Pioneering sustainable, digitally streamlined, and community-integrated urban administrative networks for all civic boundaries.
+                        Pioneering sustainable, digitally streamlined, and community-integrated urban administrative
+                        networks for all civic boundaries.
                     </p>
                     <div class="flex flex-wrap gap-4">
-                        <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" class="w-12 h-12 bg-brutal-blue border-4 border-black dark:border-white text-white flex items-center justify-center text-xl shadow-brutal dark:shadow-none hover:bg-black hover:shadow-none hover:translate-x-1 hover:translate-y-1" aria-label="Facebook">
+                        <a href="https://facebook.com" target="_blank" rel="noopener noreferrer"
+                            class="w-12 h-12 bg-brutal-blue border-4 border-black dark:border-white text-white flex items-center justify-center text-xl shadow-brutal dark:shadow-none hover:bg-black hover:shadow-none hover:translate-x-1 hover:translate-y-1"
+                            aria-label="Facebook">
                             <i class="fa-brands fa-facebook-f"></i>
                         </a>
-                        <a href="https://twitter.com" target="_blank" rel="noopener noreferrer" class="w-12 h-12 bg-brutal-pink border-4 border-black dark:border-white text-white flex items-center justify-center text-xl shadow-brutal dark:shadow-none hover:bg-black hover:shadow-none hover:translate-x-1 hover:translate-y-1" aria-label="Twitter">
+                        <a href="https://twitter.com" target="_blank" rel="noopener noreferrer"
+                            class="w-12 h-12 bg-brutal-pink border-4 border-black dark:border-white text-white flex items-center justify-center text-xl shadow-brutal dark:shadow-none hover:bg-black hover:shadow-none hover:translate-x-1 hover:translate-y-1"
+                            aria-label="Twitter">
                             <i class="fa-brands fa-twitter"></i>
                         </a>
-                        <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="w-12 h-12 bg-brutal-green border-4 border-black dark:border-white text-black flex items-center justify-center text-xl shadow-brutal dark:shadow-none hover:bg-black hover:text-white hover:shadow-none hover:translate-x-1 hover:translate-y-1" aria-label="Instagram">
+                        <a href="https://instagram.com" target="_blank" rel="noopener noreferrer"
+                            class="w-12 h-12 bg-brutal-green border-4 border-black dark:border-white text-black flex items-center justify-center text-xl shadow-brutal dark:shadow-none hover:bg-black hover:text-white hover:shadow-none hover:translate-x-1 hover:translate-y-1"
+                            aria-label="Instagram">
                             <i class="fa-brands fa-instagram"></i>
                         </a>
-                        <a href="mailto:contact@mtmc.gov.in" class="w-12 h-12 bg-brutal-yellow border-4 border-black dark:border-white text-black flex items-center justify-center text-xl shadow-brutal dark:shadow-none hover:bg-black hover:text-white hover:shadow-none hover:translate-x-1 hover:translate-y-1" aria-label="Email">
+                        <a href="mailto:contact@mtmc.gov.in"
+                            class="w-12 h-12 bg-brutal-yellow border-4 border-black dark:border-white text-black flex items-center justify-center text-xl shadow-brutal dark:shadow-none hover:bg-black hover:text-white hover:shadow-none hover:translate-x-1 hover:translate-y-1"
+                            aria-label="Email">
                             <i class="fa-solid fa-envelope"></i>
                         </a>
                     </div>
@@ -774,22 +1066,37 @@
 
                 <!-- Quick Links -->
                 <div class="lg:col-span-2">
-                    <h3 class="font-black text-2xl uppercase mb-6 border-l-8 border-brutal-green pl-3 text-black dark:text-white">Links</h3>
+                    <h3
+                        class="font-black text-2xl uppercase mb-6 border-l-8 border-brutal-green pl-3 text-black dark:text-white">
+                        Links</h3>
                     <ul class="space-y-4 font-mono font-bold uppercase text-base sm:text-lg">
-                        <li><a href="#story" class="text-black dark:text-white hover:bg-black hover:text-white dark:hover:bg-white dark:hover:text-black px-2 py-1 inline-block -ml-2">Our Story</a></li>
-                        <li><a href="#programs" class="text-black dark:text-white hover:bg-brutal-blue hover:text-white px-2 py-1 inline-block -ml-2">Programs</a></li>
-                        <li><a href="#features" class="text-black dark:text-white hover:bg-brutal-pink hover:text-black px-2 py-1 inline-block -ml-2">Features</a></li>
-                        <li><a href="#iec" class="text-black dark:text-white hover:bg-brutal-yellow hover:text-black px-2 py-1 inline-block -ml-2">IEC Activities</a></li>
-                        <li><a href="#achievements" class="text-black dark:text-white hover:bg-brutal-green hover:text-black px-2 py-1 inline-block -ml-2">Achievements</a></li>
+                        <li><a href="#story"
+                                class="text-black dark:text-white hover:bg-black hover:text-white dark:hover:bg-white dark:hover:text-black px-2 py-1 inline-block -ml-2">Our
+                                Story</a></li>
+                        <li><a href="#programs"
+                                class="text-black dark:text-white hover:bg-brutal-blue hover:text-white px-2 py-1 inline-block -ml-2">Programs</a>
+                        </li>
+                        <li><a href="#features"
+                                class="text-black dark:text-white hover:bg-brutal-pink hover:text-black px-2 py-1 inline-block -ml-2">Features</a>
+                        </li>
+                        <li><a href="#iec"
+                                class="text-black dark:text-white hover:bg-brutal-yellow hover:text-black px-2 py-1 inline-block -ml-2">IEC
+                                Activities</a></li>
+                        <li><a href="#achievements"
+                                class="text-black dark:text-white hover:bg-brutal-green hover:text-black px-2 py-1 inline-block -ml-2">Achievements</a>
+                        </li>
                     </ul>
                 </div>
 
                 <!-- Contact Info -->
                 <div class="lg:col-span-2">
-                    <h3 class="font-black text-2xl uppercase mb-6 border-l-8 border-brutal-yellow pl-3 text-black dark:text-white">Contact</h3>
+                    <h3
+                        class="font-black text-2xl uppercase mb-6 border-l-8 border-brutal-yellow pl-3 text-black dark:text-white">
+                        Contact</h3>
                     <ul class="space-y-4 font-mono font-bold text-sm sm:text-base text-black dark:text-gray-200">
                         <li class="flex items-start gap-3">
-                            <div class="bg-black dark:bg-zinc-800 text-white p-2 border-2 border-black dark:border-white shrink-0">
+                            <div
+                                class="bg-black dark:bg-zinc-800 text-white p-2 border-2 border-black dark:border-white shrink-0">
                                 <i class="fa-solid fa-location-dot"></i>
                             </div>
                             <span class="pt-0.5">MTMC Office,<br>Andhra Pradesh, India</span>
@@ -811,29 +1118,43 @@
 
                 <!-- Newsletter Subscription -->
                 <div class="lg:col-span-3">
-                    <h3 class="font-black text-2xl uppercase mb-6 border-l-8 border-brutal-pink pl-3 text-black dark:text-white">Subscribe</h3>
-                    <p class="font-mono font-bold text-xs sm:text-sm uppercase mb-4 text-black dark:text-gray-200">Stay Updated on Wards & Services</p>
+                    <h3
+                        class="font-black text-2xl uppercase mb-6 border-l-8 border-brutal-pink pl-3 text-black dark:text-white">
+                        Subscribe</h3>
+                    <p class="font-mono font-bold text-xs sm:text-sm uppercase mb-4 text-black dark:text-gray-200">Stay
+                        Updated on Wards & Services</p>
                     <form onsubmit="event.preventDefault(); alert('Subscribed!');" class="flex flex-col gap-3">
-                        <input type="email" placeholder="YOUR.EMAIL@DOMAIN.COM" class="w-full bg-white dark:bg-zinc-900 text-black dark:text-white border-4 border-black dark:border-white p-3 font-mono font-bold placeholder-gray-400 focus:outline-none focus:bg-brutal-yellow focus:text-black focus:shadow-brutal-hover" required>
-                        <button type="submit" class="bg-black dark:bg-white text-white dark:text-black font-mono font-bold uppercase p-3 border-4 border-black dark:border-white shadow-brutal dark:shadow-[4px_4px_0px_0px_#FAFF00] hover:bg-brutal-yellow dark:hover:bg-brutal-yellow hover:text-black hover:translate-x-1 hover:translate-y-1 hover:shadow-none transition-all">
+                        <input type="email" placeholder="YOUR.EMAIL@DOMAIN.COM"
+                            class="w-full bg-white dark:bg-zinc-900 text-black dark:text-white border-4 border-black dark:border-white p-3 font-mono font-bold placeholder-gray-400 focus:outline-none focus:bg-brutal-yellow focus:text-black focus:shadow-brutal-hover"
+                            required>
+                        <button type="submit"
+                            class="bg-black dark:bg-white text-white dark:text-black font-mono font-bold uppercase p-3 border-4 border-black dark:border-white shadow-brutal dark:shadow-[4px_4px_0px_0px_#FAFF00] hover:bg-brutal-yellow dark:hover:bg-brutal-yellow hover:text-black hover:translate-x-1 hover:translate-y-1 hover:shadow-none transition-all">
                             SUBSCRIBE
                         </button>
                     </form>
                 </div>
             </div>
-            
-            <div class="flex flex-col sm:flex-row justify-between items-center gap-6 font-mono font-bold uppercase text-xs sm:text-sm text-black dark:text-white">
-                <p class="bg-brutal-yellow dark:bg-zinc-900 px-2 py-1 border-2 border-black dark:border-white">&copy; 2026 MTMC. All rights reserved.</p>
+
+            <div
+                class="flex flex-col sm:flex-row justify-between items-center gap-6 font-mono font-bold uppercase text-xs sm:text-sm text-black dark:text-white">
+                <p class="bg-brutal-yellow dark:bg-zinc-900 px-2 py-1 border-2 border-black dark:border-white">&copy;
+                    2026 MTMC. All rights reserved.</p>
                 <div class="space-x-4">
-                    <a href="#" class="hover:bg-black hover:text-white dark:hover:bg-white dark:hover:text-black px-2 py-1">Privacy Policy</a>
-                    <a href="#" class="hover:bg-black hover:text-white dark:hover:bg-white dark:hover:text-black px-2 py-1">Terms of Service</a>
+                    <a href="#"
+                        class="hover:bg-black hover:text-white dark:hover:bg-white dark:hover:text-black px-2 py-1">Privacy
+                        Policy</a>
+                    <a href="#"
+                        class="hover:bg-black hover:text-white dark:hover:bg-white dark:hover:text-black px-2 py-1">Terms
+                        of Service</a>
                 </div>
             </div>
         </div>
     </footer>
 
     <!-- Back to Top Button -->
-    <button id="back-to-top" class="fixed bottom-6 right-6 z-40 hidden w-12 h-12 bg-brutal-yellow dark:bg-zinc-800 text-black dark:text-white border-4 border-black dark:border-white shadow-brutal hover:shadow-none hover:translate-x-1 hover:translate-y-1 items-center justify-center text-xl active:translate-x-1 active:translate-y-1" aria-label="Back to Top">
+    <button id="back-to-top"
+        class="fixed bottom-6 right-6 z-40 hidden w-12 h-12 bg-brutal-yellow dark:bg-zinc-800 text-black dark:text-white border-4 border-black dark:border-white shadow-brutal hover:shadow-none hover:translate-x-1 hover:translate-y-1 items-center justify-center text-xl active:translate-x-1 active:translate-y-1"
+        aria-label="Back to Top">
         <i class="fa-solid fa-arrow-up"></i>
     </button>
 
@@ -847,34 +1168,41 @@
             const themeToggleIconMobile = document.getElementById('theme-toggle-icon-mobile');
             const cursorElement = document.getElementById('custom-cursor');
 
-            // Apply Theme on load
+            // Reset Card shadows helper - MUST be defined before applyTheme
+            const resetAllCardShadows = () => {
+                const cards = document.querySelectorAll('.tilt-card');
+                const isDark = document.documentElement.classList.contains('dark');
+                const shadowColor = isDark ? '#ffffff' : '#000000';
+                cards.forEach(card => {
+                    card.style.boxShadow = `8px 8px 0px 0px ${shadowColor}`;
+                });
+            };
+
+            // Apply Theme on load - ONLY use documentElement for Tailwind dark: variants
             const applyTheme = (theme) => {
                 if (theme === 'dark') {
-                    document.body.classList.add('dark');
                     document.documentElement.classList.add('dark');
-                    if (themeToggleIcon) themeToggleIcon.classList.replace('fa-moon', 'fa-sun');
-                    if (themeToggleIconMobile) themeToggleIconMobile.classList.replace('fa-moon', 'fa-sun');
-                    if (themeToggleBtn) themeToggleBtn.classList.replace('bg-brutal-yellow', 'bg-zinc-800');
-                    if (themeToggleMobileBtn) themeToggleMobileBtn.classList.replace('bg-brutal-yellow', 'bg-zinc-800');
+                    if (themeToggleIcon) themeToggleIcon.className = 'fa-solid fa-sun';
+                    if (themeToggleIconMobile) themeToggleIconMobile.className = 'fa-solid fa-sun';
+                    if (themeToggleBtn) { themeToggleBtn.style.background = '#27272a'; themeToggleBtn.style.color = '#fff'; }
+                    if (themeToggleMobileBtn) { themeToggleMobileBtn.style.background = '#27272a'; themeToggleMobileBtn.style.color = '#fff'; }
                 } else {
-                    document.body.classList.remove('dark');
                     document.documentElement.classList.remove('dark');
-                    if (themeToggleIcon) themeToggleIcon.classList.replace('fa-sun', 'fa-moon');
-                    if (themeToggleIconMobile) themeToggleIconMobile.classList.replace('fa-sun', 'fa-moon');
-                    if (themeToggleBtn) themeToggleBtn.classList.replace('bg-zinc-800', 'bg-brutal-yellow');
-                    if (themeToggleMobileBtn) themeToggleMobileBtn.classList.replace('bg-zinc-800', 'bg-brutal-yellow');
+                    if (themeToggleIcon) themeToggleIcon.className = 'fa-solid fa-moon';
+                    if (themeToggleIconMobile) themeToggleIconMobile.className = 'fa-solid fa-moon';
+                    if (themeToggleBtn) { themeToggleBtn.style.background = '#FAFF00'; themeToggleBtn.style.color = '#000'; }
+                    if (themeToggleMobileBtn) { themeToggleMobileBtn.style.background = '#FAFF00'; themeToggleMobileBtn.style.color = '#000'; }
                 }
-                // Re-evaluate shadows for 3D tilt cards
                 resetAllCardShadows();
             };
 
-            const initialTheme = localStorage.getItem('theme') || 
+            const initialTheme = localStorage.getItem('theme') ||
                 (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
             applyTheme(initialTheme);
 
-            // Toggle handlers
+            // Toggle handlers - check documentElement (not body) for dark class
             const toggleTheme = () => {
-                const isDark = document.body.classList.contains('dark');
+                const isDark = document.documentElement.classList.contains('dark');
                 const newTheme = isDark ? 'light' : 'dark';
                 localStorage.setItem('theme', newTheme);
                 applyTheme(newTheme);
@@ -883,15 +1211,7 @@
             if (themeToggleBtn) themeToggleBtn.addEventListener('click', toggleTheme);
             if (themeToggleMobileBtn) themeToggleMobileBtn.addEventListener('click', toggleTheme);
 
-            // Reset Card shadows helper
-            const resetAllCardShadows = () => {
-                const cards = document.querySelectorAll('.tilt-card');
-                const isDark = document.body.classList.contains('dark');
-                const shadowColor = isDark ? '#ffffff' : '#000000';
-                cards.forEach(card => {
-                    card.style.boxShadow = `8px 8px 0px 0px ${shadowColor}`;
-                });
-            };
+            // (resetAllCardShadows defined above applyTheme)
 
             // Custom Brutalist Cursor Follower (Desktop Only)
             if (cursorElement && window.matchMedia('(hover: hover)').matches) {
@@ -960,13 +1280,8 @@
             if (drawerBackdrop) drawerBackdrop.addEventListener('click', closeDrawer);
             drawerLinks.forEach(link => link.addEventListener('click', closeDrawer));
 
-            // Smooth Section Reveal Intersection Observer
-            const revealOptions = {
-                root: null,
-                rootMargin: '0px',
-                threshold: 0.1
-            };
-
+            // Smooth Section Reveal - immediately show in-viewport, animate others
+            const revealElements = document.querySelectorAll('.reveal');
             const revealObserver = new IntersectionObserver((entries, observer) => {
                 entries.forEach(entry => {
                     if (entry.isIntersecting) {
@@ -974,10 +1289,17 @@
                         observer.unobserve(entry.target);
                     }
                 });
-            }, revealOptions);
+            }, { root: null, rootMargin: '0px 0px -40px 0px', threshold: 0.05 });
 
-            const revealElements = document.querySelectorAll('.reveal');
-            revealElements.forEach(el => revealObserver.observe(el));
+            revealElements.forEach(el => {
+                // Immediately activate elements already in viewport (hero section)
+                const rect = el.getBoundingClientRect();
+                if (rect.top < window.innerHeight && rect.bottom > 0) {
+                    el.classList.add('active');
+                } else {
+                    revealObserver.observe(el);
+                }
+            });
 
             // Live Stats Count-Up Animation Observer
             const stats = document.querySelectorAll('.stat-counter');
@@ -1020,11 +1342,11 @@
             const init3DTilt = () => {
                 // Return immediately if it's a mobile viewport that does not support hover
                 if (!window.matchMedia('(hover: hover)').matches) return;
-                
+
                 const cards = document.querySelectorAll('.tilt-card');
                 cards.forEach(card => {
                     card.style.transformStyle = 'preserve-3d';
-                    
+
                     // Create glare overlay element dynamically
                     let glare = card.querySelector('.tilt-card-glare');
                     if (!glare) {
@@ -1034,45 +1356,45 @@
                         glare.style.mixBlendMode = 'overlay';
                         card.appendChild(glare);
                     }
-                    
+
                     card.addEventListener('mousemove', (e) => {
                         const rect = card.getBoundingClientRect();
                         const x = e.clientX - rect.left;
                         const y = e.clientY - rect.top;
-                        
+
                         const centerX = rect.width / 2;
                         const centerY = rect.height / 2;
-                        
+
                         // Calculate tilt rotations (-maxTilt to +maxTilt degrees)
                         const maxTilt = 8;
                         const tiltX = ((centerY - y) / centerY) * maxTilt;
                         const tiltY = ((x - centerX) / centerX) * maxTilt;
-                        
+
                         // Transform card
                         card.style.transform = `perspective(1000px) rotateX(${tiltX}deg) rotateY(${tiltY}deg) scale3d(1.02, 1.02, 1.02)`;
-                        
+
                         // Move glare gradient coordinate matching cursor
                         const glareX = (x / rect.width) * 100;
                         const glareY = (y / rect.height) * 100;
                         glare.style.background = `radial-gradient(circle at ${glareX}% ${glareY}%, rgba(255, 255, 255, 0.3) 0%, rgba(255, 255, 255, 0) 65%)`;
                         glare.style.opacity = '1';
-                        
+
                         // Interactive brutalist solid shadow offsets
                         const shadowX = ((centerX - x) / centerX) * 4;
                         const shadowY = ((centerY - y) / centerY) * 4;
-                        
-                        const isDark = document.body.classList.contains('dark');
+
+                        const isDark = document.documentElement.classList.contains('dark');
                         const shadowColor = isDark ? '#ffffff' : '#000000';
                         card.style.boxShadow = `${8 + shadowX}px ${8 + shadowY}px 0px 0px ${shadowColor}`;
                     });
-                    
+
                     card.addEventListener('mouseleave', () => {
                         // Reset card transform and hide glare smoothly
                         card.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)';
                         glare.style.opacity = '0';
-                        
+
                         // Reset brutalist shadows to initial standard
-                        const isDark = document.body.classList.contains('dark');
+                        const isDark = document.documentElement.classList.contains('dark');
                         const shadowColor = isDark ? '#ffffff' : '#000000';
                         card.style.boxShadow = `8px 8px 0px 0px ${shadowColor}`;
                     });
@@ -1084,4 +1406,5 @@
         });
     </script>
 </body>
+
 </html>
