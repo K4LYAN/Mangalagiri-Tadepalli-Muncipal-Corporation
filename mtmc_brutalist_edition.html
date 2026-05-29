@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MTMC | Brutalist Edition</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts for Brutalist Look -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;700;900&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Space Grotesk"', 'sans-serif'],
+                        mono: ['"Space Mono"', 'monospace'],
+                    },
+                    colors: {
+                        brutal: {
+                            yellow: '#FAFF00',
+                            blue: '#0047FF',
+                            pink: '#FF00E5',
+                            green: '#00FF47',
+                            red: '#FF0000'
+                        }
+                    },
+                    boxShadow: {
+                        'brutal': '8px 8px 0px 0px rgba(0,0,0,1)',
+                        'brutal-hover': '4px 4px 0px 0px rgba(0,0,0,1)',
+                        'brutal-lg': '16px 16px 0px 0px rgba(0,0,0,1)',
+                        'brutal-white': '8px 8px 0px 0px rgba(255,255,255,1)',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Raw elements and marquee */
+        body {
+            background-color: #ffffff;
+            color: #000000;
+        }
+        ::selection {
+            background-color: #000000;
+            color: #FAFF00;
+        }
+        .marquee-container {
+            overflow: hidden;
+            white-space: nowrap;
+            width: 100%;
+            border-top: 4px solid black;
+            border-bottom: 4px solid black;
+            background: #000;
+            color: #FAFF00;
+            padding: 10px 0;
+            font-family: 'Space Mono', monospace;
+            text-transform: uppercase;
+            font-weight: 700;
+        }
+        .marquee-content {
+            display: inline-block;
+            animation: marquee 20s linear infinite;
+        }
+        @keyframes marquee {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+        
+        /* Smooth Reveal Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .reveal {
+            opacity: 0;
+        }
+        
+        .reveal.active {
+            animation: fadeInUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        /* Smooth interactive hover transitions (replacing hard snaps) */
+        a, button, .group, .shadow-brutal, .shadow-brutal-white, .shadow-brutal-lg, .transition-none {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+        }
+    </style>
+</head>
+<body class="font-sans antialiased text-black overflow-x-hidden">
+
+    <!-- Navigation -->
+    <nav class="bg-white border-b-4 border-black sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-20">
+                <!-- Logo -->
+                <div class="flex items-center">
+                    <a href="#" class="flex items-center gap-3 group">
+                        <div class="w-12 h-12 bg-black text-brutal-yellow flex items-center justify-center shadow-brutal hover:shadow-brutal-hover hover:translate-x-[4px] hover:translate-y-[4px]">
+                            <i class="fa-solid fa-building-columns text-2xl"></i>
+                        </div>
+                        <div>
+                            <h1 class="text-2xl font-black text-black leading-none tracking-tighter uppercase">MTMC</h1>
+                            <p class="text-[10px] font-mono text-black font-bold uppercase tracking-widest">Mangalagiri Tadepalli</p>
+                        </div>
+                    </a>
+                </div>
+
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex items-center space-x-6 font-mono font-bold text-sm uppercase">
+                    <a href="#story" class="text-black hover:bg-brutal-yellow px-2 py-1 border-2 border-transparent hover:border-black">Our Story</a>
+                    <a href="#programs" class="text-black hover:bg-brutal-blue hover:text-white px-2 py-1 border-2 border-transparent hover:border-black">Programs</a>
+                    <a href="#features" class="text-black hover:bg-brutal-pink hover:text-black px-2 py-1 border-2 border-transparent hover:border-black">Features</a>
+                    <a href="#iec" class="text-black hover:bg-brutal-yellow px-2 py-1 border-2 border-transparent hover:border-black">IEC</a>
+                    <a href="#achievements" class="text-black hover:bg-brutal-green px-2 py-1 border-2 border-transparent hover:border-black">Achievements</a>
+                    <a href="#contact" class="bg-black text-white px-6 py-2 border-2 border-black shadow-brutal hover:shadow-brutal-hover hover:translate-x-[4px] hover:translate-y-[4px] hover:bg-brutal-yellow hover:text-black">CITIZEN PORTAL</a>
+                </div>
+
+                <!-- Mobile menu button -->
+                <div class="flex items-center md:hidden">
+                    <button type="button" id="mobile-menu-btn" class="text-black bg-brutal-yellow border-2 border-black p-2 shadow-brutal active:shadow-none active:translate-x-1 active:translate-y-1">
+                        <i class="fa-solid fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div class="md:hidden hidden bg-white border-t-4 border-black font-mono font-bold uppercase" id="mobile-menu">
+            <div class="flex flex-col">
+                <a href="#story" class="p-4 border-b-2 border-black hover:bg-brutal-yellow">Our Story</a>
+                <a href="#programs" class="p-4 border-b-2 border-black hover:bg-brutal-blue hover:text-white">Programs</a>
+                <a href="#features" class="p-4 border-b-2 border-black hover:bg-brutal-pink">Features</a>
+                <a href="#iec" class="p-4 border-b-2 border-black hover:bg-brutal-yellow">IEC Activities</a>
+                <a href="#achievements" class="p-4 border-b-2 border-black hover:bg-brutal-green">Achievements</a>
+                <a href="#contact" class="p-4 bg-black text-white hover:bg-brutal-yellow hover:text-black">CITIZEN PORTAL -></a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="bg-brutal-yellow border-b-4 border-black relative overflow-hidden">
+        <!-- Giant Background Text -->
+        <div class="absolute -top-10 left-0 w-full overflow-hidden opacity-10 pointer-events-none flex whitespace-nowrap">
+            <h1 class="text-[8rem] md:text-[15rem] font-black leading-none">MUNICIPAL MUNICIPAL MUNICIPAL</h1>
+        </div>
+
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 md:py-32 grid md:grid-cols-2 gap-12 items-center">
+            <div class="z-10 reveal">
+                <div class="inline-block bg-black text-white font-mono font-bold px-4 py-2 border-2 border-black mb-6 shadow-brutal uppercase text-sm">
+                    Status: Active // Progress: Ongoing
+                </div>
+                <h1 class="text-5xl md:text-7xl lg:text-8xl font-black uppercase tracking-tighter leading-[0.9] mb-8">
+                    Cleaner.<br>
+                    <span class="bg-brutal-green px-2 border-4 border-black shadow-brutal inline-block mt-2">Greener.</span><br>
+                    <span class="text-white bg-black px-2 mt-2 inline-block">Citizen</span><br>
+                    First.
+                </h1>
+                <p class="text-xl md:text-2xl font-bold mb-10 max-w-lg border-l-8 border-black pl-4 py-2 bg-white/50 backdrop-blur-sm">
+                    Working tirelessly to provide quality civic services and ensure a safe, healthy environment for every resident.
+                </p>
+                <div class="flex flex-col sm:flex-row gap-6 font-mono font-bold uppercase">
+                    <a href="#programs" class="bg-black text-white px-8 py-4 border-4 border-black shadow-brutal text-center hover:bg-white hover:text-black hover:shadow-brutal-hover hover:translate-x-[4px] hover:translate-y-[4px]">
+                        Explore Initiatives
+                    </a>
+                    <a href="#contact" class="bg-white text-black px-8 py-4 border-4 border-black shadow-brutal text-center hover:bg-brutal-blue hover:text-white hover:shadow-brutal-hover hover:translate-x-[4px] hover:translate-y-[4px]">
+                        Contact Us
+                    </a>
+                </div>
+            </div>
+            
+            <div class="hidden md:flex justify-center z-10 relative reveal" style="animation-delay: 200ms;">
+                <!-- Brutalist Graphic Element -->
+                <div class="w-80 h-80 bg-brutal-blue border-8 border-black shadow-brutal-lg flex items-center justify-center relative hover:bg-brutal-pink group">
+                    <div class="absolute inset-0 border-4 border-black border-dashed m-4 group-hover:animate-[spin_10s_linear_infinite]"></div>
+                    <i class="fa-solid fa-leaf text-9xl text-white group-hover:text-brutal-yellow"></i>
+                    <!-- Random decorative blocks -->
+                    <div class="absolute -top-6 -right-6 w-16 h-16 bg-brutal-yellow border-4 border-black shadow-brutal"></div>
+                    <div class="absolute -bottom-6 -left-6 w-20 h-12 bg-black border-4 border-black"></div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Marquee Ticker -->
+        <div class="marquee-container mt-12">
+            <div class="marquee-content">
+                MANGALAGIRI TADEPALLI MUNICIPAL CORPORATION &nbsp; /// &nbsp; CLEAN CITY DRIVE &nbsp; /// &nbsp; GREEN CITY MISSION &nbsp; /// &nbsp; SMART SERVICES &nbsp; /// &nbsp; WATER FOR ALL &nbsp; /// &nbsp; MANGALAGIRI TADEPALLI MUNICIPAL CORPORATION &nbsp; /// &nbsp; CLEAN CITY DRIVE &nbsp; /// &nbsp; GREEN CITY MISSION &nbsp; /// &nbsp; SMART SERVICES &nbsp; /// &nbsp; WATER FOR ALL &nbsp; /// &nbsp; 
+            </div>
+        </div>
+    </header>
+
+    <!-- Our Story & Milestones -->
+    <section id="story" class="py-24 bg-white border-b-4 border-black relative">
+        <!-- Background Grid Pattern -->
+        <div class="absolute inset-0" style="background-image: linear-gradient(#000 1px, transparent 1px), linear-gradient(90deg, #000 1px, transparent 1px); background-size: 50px 50px; opacity: 0.05;"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-20">
+                
+                <!-- Our Story -->
+                <div class="reveal">
+                    <div class="inline-block bg-black text-white font-mono font-bold uppercase px-3 py-1 mb-6">
+                        01. Our Story
+                    </div>
+                    <h2 class="text-4xl md:text-5xl font-black uppercase mb-8 border-b-8 border-brutal-blue pb-4 inline-block">Established Under the State Municipal Act</h2>
+                    
+                    <div class="bg-gray-100 border-4 border-black p-6 shadow-brutal mb-8 text-xl font-bold font-mono">
+                        "Mangalagiri Tadepalli Municipal Corporation works tirelessly to make the city cleaner, greener, and more citizen-friendly."
+                    </div>
+
+                    <p class="text-xl mb-8 font-medium">
+                        Our core mission is to provide world-class civic services, promote <span class="bg-brutal-green px-1 border-2 border-black">sustainable development</span>, and ensure that every single resident enjoys a safe, hygienic, and healthy environment. We believe in collaborative governance and community-driven progress.
+                    </p>
+                    
+                    <div class="bg-brutal-pink text-black border-4 border-black p-6 shadow-brutal flex items-start gap-4">
+                        <i class="fa-solid fa-bullseye text-4xl"></i>
+                        <div>
+                            <h4 class="font-black text-2xl uppercase">Vision Directive</h4>
+                            <p class="font-mono font-bold mt-2">To become the benchmark for smart, sustainable, and inclusive urban living in the region.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Key Milestones -->
+                <div class="reveal" style="animation-delay: 200ms;">
+                    <div class="inline-block bg-black text-white font-mono font-bold uppercase px-3 py-1 mb-8">
+                        02. Key Milestones
+                    </div>
+                    
+                    <!-- Brutalist Timeline -->
+                    <div class="border-l-8 border-black pl-8 space-y-10 relative">
+                        
+                        <!-- Milestone -->
+                        <div class="relative">
+                            <div class="absolute -left-[42px] top-0 w-8 h-8 bg-brutal-yellow border-4 border-black"></div>
+                            <div class="bg-white border-4 border-black p-5 shadow-brutal hover:bg-black hover:text-white group">
+                                <h3 class="font-black text-2xl uppercase group-hover:text-brutal-yellow">Establishment</h3>
+                                <p class="font-mono font-bold mt-2">Formation of the unified Mangalagiri Tadepalli Municipal Corporation.</p>
+                            </div>
+                        </div>
+
+                        <!-- Milestone -->
+                        <div class="relative">
+                            <div class="absolute -left-[42px] top-0 w-8 h-8 bg-brutal-blue border-4 border-black rounded-full"></div>
+                            <div class="bg-white border-4 border-black p-5 shadow-brutal hover:bg-black hover:text-white group">
+                                <h3 class="font-black text-2xl uppercase group-hover:text-brutal-blue">Waste Management</h3>
+                                <p class="font-mono font-bold mt-2">Introduction of modern, segregated waste management practices.</p>
+                            </div>
+                        </div>
+
+                        <!-- Milestone -->
+                        <div class="relative">
+                            <div class="absolute -left-[42px] top-0 w-8 h-8 bg-brutal-pink border-4 border-black rotate-45"></div>
+                            <div class="bg-white border-4 border-black p-5 shadow-brutal hover:bg-black hover:text-white group">
+                                <h3 class="font-black text-2xl uppercase group-hover:text-brutal-pink">Digital Services</h3>
+                                <p class="font-mono font-bold mt-2">Implementation of online services for tax payments and complaints.</p>
+                            </div>
+                        </div>
+
+                        <!-- Milestone -->
+                        <div class="relative">
+                            <div class="absolute -left-[42px] top-0 w-8 h-8 bg-brutal-green border-4 border-black"></div>
+                            <div class="bg-white border-4 border-black p-5 shadow-brutal hover:bg-black hover:text-white group">
+                                <h3 class="font-black text-2xl uppercase group-hover:text-brutal-green">Infrastructure Upgrade</h3>
+                                <p class="font-mono font-bold mt-2">Major upgradation of city roads, drainage systems, and street lighting.</p>
+                            </div>
+                        </div>
+
+                        <!-- Milestone -->
+                        <div class="relative">
+                            <div class="absolute -left-[42px] top-0 w-8 h-8 bg-white border-4 border-black rounded-full flex items-center justify-center">
+                                <div class="w-2 h-2 bg-black rounded-full"></div>
+                            </div>
+                            <div class="bg-white border-4 border-black p-5 shadow-brutal hover:bg-black hover:text-white group">
+                                <h3 class="font-black text-2xl uppercase group-hover:text-brutal-yellow">City Beautification</h3>
+                                <p class="font-mono font-bold mt-2">Beautification of public spaces, junctions, and green parks.</p>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Ongoing Programs -->
+    <section id="programs" class="py-24 bg-brutal-blue border-b-4 border-black">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="mb-16 reveal">
+                <div class="inline-block bg-white text-black font-mono font-bold uppercase px-3 py-1 mb-4 border-2 border-black shadow-brutal-white">
+                    03. Ongoing Programs
+                </div>
+                <h2 class="text-5xl md:text-7xl font-black text-white uppercase tracking-tighter shadow-black drop-shadow-[4px_4px_0px_rgba(0,0,0,1)]">
+                    Initiatives in Action
+                </h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                
+                <!-- Card 1 -->
+                <div class="bg-white border-4 border-black p-8 shadow-brutal hover:shadow-brutal-lg hover:-translate-y-2 group flex flex-col justify-between reveal">
+                    <div>
+                        <div class="w-16 h-16 bg-brutal-yellow border-4 border-black flex items-center justify-center mb-6 group-hover:rotate-12">
+                            <i class="fa-solid fa-broom text-3xl"></i>
+                        </div>
+                        <h4 class="text-2xl font-black uppercase mb-3 bg-black text-white inline-block px-2 py-1">Clean City Drive</h4>
+                        <p class="font-mono font-bold text-lg leading-tight">Regular cleaning, meticulous waste segregation, and community sanitation campaigns to keep our streets spotless.</p>
+                    </div>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="bg-white border-4 border-black p-8 shadow-brutal hover:shadow-brutal-lg hover:-translate-y-2 group flex flex-col justify-between reveal" style="animation-delay: 100ms;">
+                    <div>
+                        <div class="w-16 h-16 bg-brutal-green border-4 border-black flex items-center justify-center mb-6 group-hover:rotate-12">
+                            <i class="fa-solid fa-seedling text-3xl"></i>
+                        </div>
+                        <h4 class="text-2xl font-black uppercase mb-3 bg-black text-white inline-block px-2 py-1">Green City Mission</h4>
+                        <p class="font-mono font-bold text-lg leading-tight">Massive plantation drives, ecological restoration, and ongoing maintenance of local parks to expand our green cover.</p>
+                    </div>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="bg-white border-4 border-black p-8 shadow-brutal hover:shadow-brutal-lg hover:-translate-y-2 group flex flex-col justify-between reveal" style="animation-delay: 200ms;">
+                    <div>
+                        <div class="w-16 h-16 bg-brutal-pink border-4 border-black flex items-center justify-center mb-6 group-hover:rotate-12 text-white">
+                            <i class="fa-solid fa-mobile-alt text-3xl"></i>
+                        </div>
+                        <h4 class="text-2xl font-black uppercase mb-3 bg-black text-white inline-block px-2 py-1">Smart Services</h4>
+                        <p class="font-mono font-bold text-lg leading-tight">State-of-the-art citizen portals and mobile applications designed for easy, 24/7 access to municipal services.</p>
+                    </div>
+                </div>
+
+                <!-- Card 4 -->
+                <div class="bg-white border-4 border-black p-8 shadow-brutal hover:shadow-brutal-lg hover:-translate-y-2 group flex flex-col justify-between lg:col-span-2 reveal">
+                    <div class="flex flex-col md:flex-row gap-6 items-start">
+                        <div class="w-20 h-20 shrink-0 bg-blue-300 border-4 border-black flex items-center justify-center group-hover:rotate-12">
+                            <i class="fa-solid fa-hand-holding-droplet text-4xl text-black"></i>
+                        </div>
+                        <div>
+                            <h4 class="text-2xl md:text-4xl font-black uppercase mb-3 bg-black text-white inline-block px-2 py-1">Water for All</h4>
+                            <p class="font-mono font-bold text-xl leading-tight">Improved drinking water supply networks and stringent conservation measures ensuring water security across all wards.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 5 -->
+                <div class="bg-brutal-yellow border-4 border-black p-8 shadow-brutal hover:shadow-brutal-lg hover:-translate-y-2 group flex flex-col justify-between reveal" style="animation-delay: 100ms;">
+                    <div>
+                        <div class="w-16 h-16 bg-black text-white border-4 border-black flex items-center justify-center mb-6 group-hover:-rotate-12">
+                            <i class="fa-solid fa-truck-medical text-3xl"></i>
+                        </div>
+                        <h4 class="text-2xl font-black uppercase mb-3 bg-white text-black border-2 border-black inline-block px-2 py-1">Public Health</h4>
+                        <p class="font-mono font-bold text-lg leading-tight">Proactive fogging, widespread health awareness drives, and holistic cleanliness programs targeting disease prevention.</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Unique Features -->
+    <section id="features" class="py-24 bg-white border-b-4 border-black">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col lg:flex-row gap-16 items-center">
+                
+                <div class="w-full lg:w-1/2 reveal">
+                    <div class="inline-block bg-black text-white font-mono font-bold uppercase px-3 py-1 mb-4">
+                        04. Why We Stand Out
+                    </div>
+                    <h2 class="text-5xl font-black uppercase mb-8 border-l-8 border-brutal-pink pl-6">
+                        Unique Features<br>Of Administration
+                    </h2>
+                    
+                    <div class="space-y-4 font-mono font-bold text-lg">
+                        <div class="flex items-center gap-4 bg-gray-100 border-2 border-black p-4 hover:bg-brutal-yellow">
+                            <i class="fa-solid fa-caret-right text-2xl"></i>
+                            <p>Citizen-friendly grievance redressal system.</p>
+                        </div>
+                        <div class="flex items-center gap-4 bg-gray-100 border-2 border-black p-4 hover:bg-brutal-blue hover:text-white">
+                            <i class="fa-solid fa-caret-right text-2xl"></i>
+                            <p>Digital payment and service request facilities.</p>
+                        </div>
+                        <div class="flex items-center gap-4 bg-gray-100 border-2 border-black p-4 hover:bg-brutal-green">
+                            <i class="fa-solid fa-caret-right text-2xl"></i>
+                            <p>Solar-powered streetlights for energy savings.</p>
+                        </div>
+                        <div class="flex items-center gap-4 bg-gray-100 border-2 border-black p-4 hover:bg-brutal-pink hover:text-white">
+                            <i class="fa-solid fa-caret-right text-2xl"></i>
+                            <p>Smart waste collection and monitoring systems.</p>
+                        </div>
+                        <div class="flex items-center gap-4 bg-gray-100 border-2 border-black p-4 hover:bg-black hover:text-white">
+                            <i class="fa-solid fa-caret-right text-2xl"></i>
+                            <p>Community partnerships for welfare and development.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="w-full lg:w-1/2 mt-8 lg:mt-0">
+                    <!-- Brutalist Grid -->
+                    <div class="grid grid-cols-2 gap-4 sm:gap-6">
+                        <div class="bg-brutal-yellow border-4 border-black p-4 sm:p-8 shadow-brutal aspect-square flex flex-col justify-center items-center text-center hover:scale-105 reveal">
+                            <i class="fa-solid fa-solar-panel text-4xl sm:text-6xl mb-4 text-black"></i>
+                            <h5 class="font-black uppercase text-sm sm:text-xl bg-white border-2 border-black px-2 py-1">Eco-Friendly</h5>
+                        </div>
+                        <div class="bg-brutal-blue border-4 border-black p-4 sm:p-8 shadow-brutal aspect-square flex flex-col justify-center items-center text-center hover:scale-105 sm:mt-12 reveal" style="animation-delay: 100ms;">
+                            <i class="fa-solid fa-users text-4xl sm:text-6xl mb-4 text-white"></i>
+                            <h5 class="font-black uppercase text-sm sm:text-xl bg-white border-2 border-black px-2 py-1">Community</h5>
+                        </div>
+                        <div class="bg-brutal-green border-4 border-black p-4 sm:p-8 shadow-brutal aspect-square flex flex-col justify-center items-center text-center hover:scale-105 sm:-mt-12 reveal" style="animation-delay: 200ms;">
+                            <i class="fa-solid fa-trash-can-arrow-up text-4xl sm:text-6xl mb-4 text-black"></i>
+                            <h5 class="font-black uppercase text-sm sm:text-xl bg-white border-2 border-black px-2 py-1">Smart Waste</h5>
+                        </div>
+                        <div class="bg-brutal-pink border-4 border-black p-4 sm:p-8 shadow-brutal aspect-square flex flex-col justify-center items-center text-center hover:scale-105 reveal" style="animation-delay: 300ms;">
+                            <i class="fa-solid fa-laptop-file text-4xl sm:text-6xl mb-4 text-white"></i>
+                            <h5 class="font-black uppercase text-sm sm:text-xl bg-white border-2 border-black px-2 py-1">100% Digital</h5>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- IEC Activities -->
+    <section id="iec" class="py-24 bg-brutal-green border-b-4 border-black relative overflow-hidden">
+        <!-- Background decorative text -->
+        <div class="absolute -bottom-10 -right-10 w-full overflow-hidden opacity-20 pointer-events-none flex whitespace-nowrap z-0">
+            <h2 class="text-[8rem] md:text-[12rem] font-black leading-none text-black">AWARENESS</h2>
+        </div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="mb-16 reveal">
+                <div class="inline-block bg-black text-brutal-green font-mono font-bold uppercase px-3 py-1 mb-4 border-2 border-black shadow-brutal">
+                    05. Public Awareness
+                </div>
+                <h2 class="text-5xl md:text-7xl font-black text-black uppercase tracking-tighter drop-shadow-[4px_4px_0px_rgba(255,255,255,1)]">
+                    IEC Activities
+                </h2>
+                <p class="font-mono font-bold text-xl mt-6 max-w-2xl bg-white border-4 border-black p-4 shadow-brutal">
+                    Information, Education, and Communication (IEC) initiatives designed to drive behavioral change and maximize community participation in city development.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- IEC Card 1 -->
+                <div class="bg-white border-4 border-black p-6 shadow-brutal hover:shadow-brutal-lg hover:-translate-y-2 group transition-none reveal">
+                    <div class="bg-brutal-pink border-4 border-black inline-block px-3 py-1 font-black text-xl mb-4 group-hover:rotate-3 transition-none">
+                        CAMPAIGN 01
+                    </div>
+                    <div class="mb-4 text-5xl">
+                        <i class="fa-solid fa-bullhorn text-black"></i>
+                    </div>
+                    <h3 class="text-3xl font-black uppercase mb-4 leading-tight">Source<br>Segregation</h3>
+                    <p class="font-mono font-bold">Door-to-door awareness drives teaching households the vital difference between wet, dry, and domestic hazardous waste to improve recycling rates.</p>
+                </div>
+
+                <!-- IEC Card 2 -->
+                <div class="bg-black text-white border-4 border-black p-6 shadow-brutal-white hover:bg-brutal-blue hover:shadow-brutal-lg hover:-translate-y-2 group transition-none reveal" style="animation-delay: 100ms;">
+                    <div class="bg-brutal-yellow text-black border-4 border-white inline-block px-3 py-1 font-black text-xl mb-4 group-hover:-rotate-3 transition-none">
+                        CAMPAIGN 02
+                    </div>
+                    <div class="mb-4 text-5xl">
+                        <i class="fa-solid fa-ban text-white"></i>
+                    </div>
+                    <h3 class="text-3xl font-black uppercase mb-4 leading-tight">Anti-Plastic<br>Drives</h3>
+                    <p class="font-mono font-bold">Organizing street plays (Nukkad Nataks) and rallies at major commercial junctions to enforce the ban on single-use plastics.</p>
+                </div>
+
+                <!-- IEC Card 3 -->
+                <div class="bg-brutal-yellow border-4 border-black p-6 shadow-brutal hover:shadow-brutal-lg hover:-translate-y-2 group transition-none reveal" style="animation-delay: 200ms;">
+                    <div class="bg-black text-white border-4 border-black inline-block px-3 py-1 font-black text-xl mb-4 group-hover:rotate-3 transition-none">
+                        CAMPAIGN 03
+                    </div>
+                    <div class="mb-4 text-5xl">
+                        <i class="fa-solid fa-hands-holding-child text-black"></i>
+                    </div>
+                    <h3 class="text-3xl font-black uppercase mb-4 leading-tight">Swachhata<br>Rallies</h3>
+                    <p class="font-mono font-bold">Mobilizing school students, community leaders, and local NGOs for mass cleanliness drives and water conservation pledge ceremonies.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Notable Achievements -->
+    <section id="achievements" class="py-24 bg-black text-white border-b-4 border-brutal-yellow relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="mb-16 flex flex-col md:flex-row md:items-end justify-between gap-8 border-b-4 border-white pb-8 reveal">
+                <div>
+                    <div class="inline-block bg-brutal-yellow text-black font-mono font-bold uppercase px-3 py-1 mb-4">
+                        06. Wall of Fame
+                    </div>
+                    <h2 class="text-5xl md:text-7xl font-black uppercase tracking-tighter">Notable<br>Achievements</h2>
+                </div>
+                <i class="fa-solid fa-trophy text-8xl text-brutal-yellow hidden md:block"></i>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Achievement 1 -->
+                <div class="bg-black border-4 border-white p-8 shadow-brutal-white hover:bg-white hover:text-black group reveal">
+                    <h4 class="text-2xl font-black uppercase mb-4 border-b-2 border-white group-hover:border-black pb-2">Awards & Recognition</h4>
+                    <p class="font-mono font-bold text-lg">Received top state awards for cleanliness, sanitation, and exemplary public service delivery.</p>
+                </div>
+                
+                <!-- Achievement 2 -->
+                <div class="bg-black border-4 border-white p-8 shadow-brutal-white hover:bg-brutal-blue hover:border-black group reveal" style="animation-delay: 100ms;">
+                    <h4 class="text-2xl font-black uppercase mb-4 border-b-2 border-white group-hover:border-black pb-2">100% Digital Tax</h4>
+                    <p class="font-mono font-bold text-lg">Successfully transitioned to 100% digital tax collection, ensuring transparency and ease.</p>
+                </div>
+                
+                <!-- Achievement 3 -->
+                <div class="bg-black border-4 border-white p-8 shadow-brutal-white hover:bg-brutal-green hover:border-black hover:text-black group reveal" style="animation-delay: 200ms;">
+                    <h4 class="text-2xl font-black uppercase mb-4 border-b-2 border-white group-hover:border-black pb-2">Water & Sanitation</h4>
+                    <p class="font-mono font-bold text-lg">Execution of multi-crore drinking water and underground drainage sanitation projects.</p>
+                </div>
+                
+                <!-- Achievement 4 -->
+                <div class="bg-brutal-pink text-black border-4 border-black p-8 shadow-brutal-white hover:bg-white lg:col-span-1 md:col-span-2 reveal">
+                    <h4 class="text-2xl font-black uppercase mb-4 border-b-2 border-black pb-2">Expanded Green Cover</h4>
+                    <p class="font-mono font-bold text-lg">Significant and measurable increase in green cover within the city limits through sustained drives.</p>
+                </div>
+                
+                <!-- Achievement 5 -->
+                <div class="bg-brutal-yellow text-black border-4 border-black p-8 shadow-brutal-white hover:bg-white lg:col-span-2 md:col-span-2 reveal" style="animation-delay: 100ms;">
+                    <div class="flex items-center gap-4 mb-4 border-b-2 border-black pb-2">
+                        <div class="flex text-black text-xl">
+                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                        </div>
+                        <h4 class="text-2xl font-black uppercase">Citizen Satisfaction</h4>
+                    </div>
+                    <p class="font-mono font-bold text-xl">Overwhelmingly positive feedback from citizens on improved civic services and rapid grievance resolution.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact" class="bg-white border-b-8 border-black pt-16 pb-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-16 border-b-4 border-black pb-16">
+                <!-- Branding -->
+                <div class="lg:col-span-2">
+                    <h2 class="text-6xl font-black uppercase leading-none tracking-tighter mb-4">MTMC</h2>
+                    <p class="font-mono font-bold text-lg bg-black text-white inline-block px-3 py-1 uppercase mb-6">
+                        Mangalagiri Tadepalli Municipal Corporation
+                    </p>
+                    <p class="text-xl font-bold max-w-md mb-8">
+                        Working towards a sustainable, clean, and technologically advanced civic infrastructure for all residents.
+                    </p>
+                    <div class="flex flex-wrap gap-4">
+                        <a href="#" class="w-12 h-12 bg-brutal-blue border-4 border-black text-white flex items-center justify-center text-xl shadow-brutal hover:bg-black hover:shadow-none hover:translate-x-1 hover:translate-y-1">
+                            <i class="fa-brands fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="w-12 h-12 bg-brutal-pink border-4 border-black text-white flex items-center justify-center text-xl shadow-brutal hover:bg-black hover:shadow-none hover:translate-x-1 hover:translate-y-1">
+                            <i class="fa-brands fa-twitter"></i>
+                        </a>
+                        <!-- Instagram Link Added -->
+                        <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="w-12 h-12 bg-brutal-green border-4 border-black text-black flex items-center justify-center text-xl shadow-brutal hover:bg-black hover:text-white hover:shadow-none hover:translate-x-1 hover:translate-y-1">
+                            <i class="fa-brands fa-instagram"></i>
+                        </a>
+                        <a href="#" class="w-12 h-12 bg-brutal-yellow border-4 border-black text-black flex items-center justify-center text-xl shadow-brutal hover:bg-black hover:text-white hover:shadow-none hover:translate-x-1 hover:translate-y-1">
+                            <i class="fa-solid fa-envelope"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Quick Links -->
+                <div>
+                    <h3 class="font-black text-2xl uppercase mb-6 border-l-8 border-brutal-green pl-3">Links</h3>
+                    <ul class="space-y-4 font-mono font-bold uppercase text-lg">
+                        <li><a href="#story" class="hover:bg-black hover:text-white px-2 py-1 inline-block -ml-2">Our Story</a></li>
+                        <li><a href="#programs" class="hover:bg-brutal-blue hover:text-white px-2 py-1 inline-block -ml-2">Programs</a></li>
+                        <li><a href="#features" class="hover:bg-brutal-pink px-2 py-1 inline-block -ml-2">Features</a></li>
+                        <li><a href="#iec" class="hover:bg-brutal-yellow px-2 py-1 inline-block -ml-2">IEC Activities</a></li>
+                        <li><a href="#achievements" class="hover:bg-brutal-green px-2 py-1 inline-block -ml-2">Achievements</a></li>
+                    </ul>
+                </div>
+
+                <!-- Contact -->
+                <div>
+                    <h3 class="font-black text-2xl uppercase mb-6 border-l-8 border-brutal-yellow pl-3">Contact</h3>
+                    <ul class="space-y-6 font-mono font-bold">
+                        <li class="flex items-start gap-4">
+                            <div class="bg-black text-white p-2 border-2 border-black">
+                                <i class="fa-solid fa-location-dot"></i>
+                            </div>
+                            <span class="pt-1">MTMC Office,<br>Andhra Pradesh, India</span>
+                        </li>
+                        <li class="flex items-center gap-4">
+                            <div class="bg-brutal-blue text-white p-2 border-2 border-black">
+                                <i class="fa-solid fa-phone"></i>
+                            </div>
+                            <span>1800-XXX-XXXX</span>
+                        </li>
+                        <li class="flex items-center gap-4">
+                            <div class="bg-brutal-pink text-white p-2 border-2 border-black">
+                                <i class="fa-solid fa-envelope"></i>
+                            </div>
+                            <span class="break-all">contact@mtmc.gov.in</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="flex flex-col md:flex-row justify-between items-center gap-6 font-mono font-bold uppercase text-sm">
+                <p class="bg-brutal-yellow px-2 py-1 border-2 border-black">&copy; 2026 MTMC. All rights reserved.</p>
+                <div class="space-x-6">
+                    <a href="#" class="hover:bg-black hover:text-white px-2 py-1">Privacy</a>
+                    <a href="#" class="hover:bg-black hover:text-white px-2 py-1">Terms</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Interactive Scripts -->
+    <script>
+        // Brutalist Mobile Menu Toggle
+        const btn = document.getElementById('mobile-menu-btn');
+        const menu = document.getElementById('mobile-menu');
+
+        btn.addEventListener('click', () => {
+            menu.classList.toggle('hidden');
+            // Toggle icon for brutal aesthetic
+            const icon = btn.querySelector('i');
+            if(menu.classList.contains('hidden')) {
+                icon.classList.remove('fa-xmark');
+                icon.classList.add('fa-bars');
+                btn.classList.remove('bg-brutal-pink', 'text-white');
+                btn.classList.add('bg-brutal-yellow', 'text-black');
+            } else {
+                icon.classList.remove('fa-bars');
+                icon.classList.add('fa-xmark');
+                btn.classList.remove('bg-brutal-yellow', 'text-black');
+                btn.classList.add('bg-brutal-pink', 'text-white');
+            }
+        });
+
+        // Close mobile menu on link click
+        const mobileLinks = menu.querySelectorAll('a');
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                menu.classList.add('hidden');
+                const icon = btn.querySelector('i');
+                icon.classList.remove('fa-xmark');
+                icon.classList.add('fa-bars');
+                btn.classList.remove('bg-brutal-pink', 'text-white');
+                btn.classList.add('bg-brutal-yellow', 'text-black');
+            });
+        });
+
+        // Setup Intersection Observer for smooth scroll animations
+        document.addEventListener('DOMContentLoaded', () => {
+            const observerOptions = {
+                root: null,
+                rootMargin: '0px',
+                threshold: 0.15
+            };
+
+            const observer = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('active');
+                        // Stop observing once animated so it stays visible
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, observerOptions);
+
+            const revealElements = document.querySelectorAll('.reveal');
+            revealElements.forEach(el => observer.observe(el));
+        });
+    </script>
+</body>
+</html>
